@@ -9,7 +9,7 @@
     </Properties>
 
     <InGameActions>
-        <AddUserInterfaces id="RecruitGreatPeopleUI">
+        <AddUserInterfaces id="EventTestingUI">
             <Properties>
                 <Context>InGame</Context>
             </Properties>

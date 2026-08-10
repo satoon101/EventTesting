@@ -17,14 +17,15 @@ local function PrintEventWithArguments(event, argNames, ...)
             end
             local arg_name = argNames[i]
             if arg_name == nil then
-                arg_name = tostring(i)
+                arg_name = "Arg" .. tostring(i)
             end
             arg_string = arg_string .. arg_name .. ": " .. tostring(select(i, ...))
         end
     end
-    print(
-        event .. ": Turn: " .. Game.GetCurrentGameTurn() .. ", Arguments: " .. arg_string
-    )
+    local print_str = "[" .. os.date("%H:%M:%S") .. "] " .. event
+    print_str = print_str .. ": Turn: " .. Game.GetCurrentGameTurn()
+    print_str = print_str .. ", Arguments: " .. arg_string
+    --print(print_str)
 end
 
 function ARXOrientationChanged(...)
@@ -87,12 +88,6 @@ end
 
 Events.BeforeMultiplayerInviteProcessing.Add(BeforeMultiplayerInviteProcessing)
 
-function BeginWonderReveal(...)
-    PrintEventWithArguments("Events.BeginWonderReveal", nil, ...)
-end
-
-Events.BeginWonderReveal.Add(BeginWonderReveal)
-
 function BeliefAdded(...)
     PrintEventWithArguments("Events.BeliefAdded", nil, ...)
 end
@@ -117,16 +112,6 @@ end
 
 Events.BenchmarkToggleLookAt.Add(BenchmarkToggleLookAt)
 
-function OnBuildingAddedToMap(...)
-    -- correct arguments:
-    -- iX, iY, buildingType, playerID, cityID, ?, ?
-    -- 12	16	1	0	65536	0	0	nil	nil	nil
-    local argNames = {"iX", "iY", "buildType", "playerID", "cityID"}
-    PrintEventWithArguments("Events.BuildingAddedToMap", argNames, ...)
-end
-
-Events.BuildingAddedToMap.Add(OnBuildingAddedToMap)
-
 function BuildingChanged(...)
     PrintEventWithArguments("Events.BuildingChanged", nil, ...)
 end
@@ -145,12 +130,6 @@ end
 
 Events.CameraAnimationStopped.Add(CameraAnimationStopped)
 
-function Camera_Updated(...)
-    PrintEventWithArguments("Events.Camera_Updated", nil, ...)
-end
-
-Events.Camera_Updated.Add(Camera_Updated)
-
 function CapitalCityChanged(...)
     PrintEventWithArguments("Events.CapitalCityChanged", nil, ...)
 end
@@ -159,8 +138,9 @@ Events.CapitalCityChanged.Add(CapitalCityChanged)
 
 function OnCityAddedToMap(...)
     -- all extra arguments are nil
-    local argNames = {"playerID", "cityID", "iX", "iY"}
-    PrintEventWithArguments("Events.CityAddedToMap", argNames, ...)
+    --local argNames = {"playerID", "cityID", "iX", "iY"}
+    --PrintEventWithArguments("Events.CityAddedToMap", argNames, ...)
+    PrintEventWithArguments("Events.CityAddedToMap", nil, ...)
 end
 
 Events.CityAddedToMap.Add(OnCityAddedToMap)
@@ -177,12 +157,6 @@ end
 
 Events.CityDefenseStatusChanged.Add(CityDefenseStatusChanged)
 
-function CityFocusChanged(...)
-    PrintEventWithArguments("Events.CityFocusChanged", nil, ...)
-end
-
-Events.CityFocusChanged.Add(CityFocusChanged)
-
 function CityInitialized(...)
     PrintEventWithArguments("Events.CityInitialized", nil, ...)
 end
@@ -194,12 +168,6 @@ function CityLiberated(...)
 end
 
 Events.CityLiberated.Add(CityLiberated)
-
-function CityLoyaltyChanged(...)
-    PrintEventWithArguments("Events.CityLoyaltyChanged", nil, ...)
-end
-
-Events.CityLoyaltyChanged.Add(CityLoyaltyChanged)
 
 function CityMadePurchase(...)
     PrintEventWithArguments("Events.CityMadePurchase", nil, ...)
@@ -219,45 +187,11 @@ end
 
 Events.CityOccupationChanged.Add(CityOccupationChanged)
 
-function CityPopulationChanged(...)
-    PrintEventWithArguments("Events.CityPopulationChanged", nil, ...)
-end
-
-Events.CityPopulationChanged.Add(CityPopulationChanged)
-
 function CityPowerChanged(...)
     PrintEventWithArguments("Events.CityPowerChanged", nil, ...)
 end
 
 Events.CityPowerChanged.Add(CityPowerChanged)
-
-function OnCityProductionChanged(...)
-    -- a = type?  ie building, district, unit, project?
-    -- b = type within type?  buildingType, districtType, unitType?
-    -- c = -1 ???
-    local argNames = {"playerID", "cityID"}
-    PrintEventWithArguments("Events.CityProductionChanged", argNames, ...)
-end
-
-Events.CityProductionChanged.Add(OnCityProductionChanged)
-
-function CityProductionCompleted(...)
-    PrintEventWithArguments("Events.CityProductionCompleted", nil, ...)
-end
-
-Events.CityProductionCompleted.Add(CityProductionCompleted)
-
-function CityProductionQueueChanged(...)
-    PrintEventWithArguments("Events.CityProductionQueueChanged", nil, ...)
-end
-
-Events.CityProductionQueueChanged.Add(CityProductionQueueChanged)
-
-function CityProductionUpdated(...)
-    PrintEventWithArguments("Events.CityProductionUpdated", nil, ...)
-end
-
-Events.CityProductionUpdated.Add(CityProductionUpdated)
 
 function CityProjectCompleted(...)
     PrintEventWithArguments("Events.CityProjectCompleted", nil, ...)
@@ -271,59 +205,17 @@ end
 
 Events.CityProjectCompletedNarrative.Add(CityProjectCompletedNarrative)
 
-function CityReligionChanged(...)
-    PrintEventWithArguments("Events.CityReligionChanged", nil, ...)
-end
-
-Events.CityReligionChanged.Add(CityReligionChanged)
-
-function CityReligionFollowersChanged(...)
-    PrintEventWithArguments("Events.CityReligionFollowersChanged", nil, ...)
-end
-
-Events.CityReligionFollowersChanged.Add(CityReligionFollowersChanged)
-
 function CityRemovedFromMap(...)
     PrintEventWithArguments("Events.CityRemovedFromMap", nil, ...)
 end
 
 Events.CityRemovedFromMap.Add(CityRemovedFromMap)
 
-function CitySelectionChanged(...)
-    PrintEventWithArguments("Events.CitySelectionChanged", nil, ...)
-end
-
-Events.CitySelectionChanged.Add(CitySelectionChanged)
-
 function CitySiegeStatusChanged(...)
     PrintEventWithArguments("Events.CitySiegeStatusChanged", nil, ...)
 end
 
 Events.CitySiegeStatusChanged.Add(CitySiegeStatusChanged)
-
-function CityTileOwnershipChanged(...)
-    PrintEventWithArguments("Events.CityTileOwnershipChanged", nil, ...)
-end
-
-Events.CityTileOwnershipChanged.Add(CityTileOwnershipChanged)
-
-function CityTransfered(...)
-    PrintEventWithArguments("Events.CityTransfered", nil, ...)
-end
-
-Events.CityTransfered.Add(CityTransfered)
-
-function CityUnitsChanged(...)
-    PrintEventWithArguments("Events.CityUnitsChanged", nil, ...)
-end
-
-Events.CityUnitsChanged.Add(CityUnitsChanged)
-
-function CityVisibilityChanged(...)
-    PrintEventWithArguments("Events.CityVisibilityChanged", nil, ...)
-end
-
-Events.CityVisibilityChanged.Add(CityVisibilityChanged)
 
 function CityWorkerChanged(...)
     PrintEventWithArguments("Events.CityWorkerChanged", nil, ...)
@@ -336,12 +228,6 @@ function CivicBoostTriggered(...)
 end
 
 Events.CivicBoostTriggered.Add(CivicBoostTriggered)
-
-function CivicChanged(...)
-    PrintEventWithArguments("Events.CivicChanged", nil, ...)
-end
-
-Events.CivicChanged.Add(CivicChanged)
 
 function OnCivicCompleted(...)
     -- 62	7	false	nil	nil
@@ -356,12 +242,6 @@ function CivicQueueChanged(...)
 end
 
 Events.CivicQueueChanged.Add(CivicQueueChanged)
-
-function CivicsUnlocked(...)
-    PrintEventWithArguments("Events.CivicsUnlocked", nil, ...)
-end
-
-Events.CivicsUnlocked.Add(CivicsUnlocked)
 
 function CloudGameKilled(...)
     PrintEventWithArguments("Events.CloudGameKilled", nil, ...)
@@ -453,12 +333,6 @@ end
 
 Events.CultureYieldChanged.Add(CultureYieldChanged)
 
-function CycleUnitSelectionRequest(...)
-    PrintEventWithArguments("Events.CycleUnitSelectionRequest", nil, ...)
-end
-
-Events.CycleUnitSelectionRequest.Add(CycleUnitSelectionRequest)
-
 function DiplomacyDealEnacted(...)
     PrintEventWithArguments("Events.DiplomacyDealEnacted", nil, ...)
 end
@@ -507,33 +381,6 @@ end
 
 Events.DiplomacyRelationshipChanged.Add(DiplomacyRelationshipChanged)
 
-function DiplomacySessionClosed(...)
-    PrintEventWithArguments("Events.DiplomacySessionClosed", nil, ...)
-end
-
-Events.DiplomacySessionClosed.Add(DiplomacySessionClosed)
-
-function DiplomacyStatement(...)
-    PrintEventWithArguments("Events.DiplomacyStatement", nil, ...)
-end
-
-Events.DiplomacyStatement.Add(DiplomacyStatement)
-
-function OnDistrictAddedToMap(...)
-    -- added more arguments as all had values that need researched
-    -- -1851407529	1537796075	100	3
-    local argNames = {"playerID", "districtID", "cityID", "iX", "iY", "districtType"}
-    PrintEventWithArguments("Events.DistrictAddedToMap", argNames, ...)
-end
-
-Events.DistrictAddedToMap.Add(OnDistrictAddedToMap)
-
-function DistrictBuildProgressChanged(...)
-    PrintEventWithArguments("Events.DistrictBuildProgressChanged", nil, ...)
-end
-
-Events.DistrictBuildProgressChanged.Add(DistrictBuildProgressChanged)
-
 function DistrictCombatChanged(...)
     PrintEventWithArguments("Events.DistrictCombatChanged", nil, ...)
 end
@@ -558,29 +405,11 @@ end
 
 Events.DistrictRemovedFromMap.Add(DistrictRemovedFromMap)
 
-function DistrictUnitsChanged(...)
-    PrintEventWithArguments("Events.DistrictUnitsChanged", nil, ...)
-end
-
-Events.DistrictUnitsChanged.Add(DistrictUnitsChanged)
-
-function DistrictVisibilityChanged(...)
-    PrintEventWithArguments("Events.DistrictVisibilityChanged", nil, ...)
-end
-
-Events.DistrictVisibilityChanged.Add(DistrictVisibilityChanged)
-
 function EOSInviteReceived(...)
     PrintEventWithArguments("Events.EOSInviteReceived", nil, ...)
 end
 
 Events.EOSInviteReceived.Add(EOSInviteReceived)
-
-function EmergenciesUpdated(...)
-    PrintEventWithArguments("Events.EmergenciesUpdated", nil, ...)
-end
-
-Events.EmergenciesUpdated.Add(EmergenciesUpdated)
 
 function EmergencyAvailable(...)
     PrintEventWithArguments("Events.EmergencyAvailable", nil, ...)
@@ -606,24 +435,6 @@ end
 
 Events.EmergencyStarted.Add(EmergencyStarted)
 
-function EndTurnBlockingChanged(...)
-    PrintEventWithArguments("Events.EndTurnBlockingChanged", nil, ...)
-end
-
-Events.EndTurnBlockingChanged.Add(EndTurnBlockingChanged)
-
-function EndTurnDirty(...)
-    PrintEventWithArguments("Events.EndTurnDirty", nil, ...)
-end
-
-Events.EndTurnDirty.Add(EndTurnDirty)
-
-function EndWonderReveal(...)
-    PrintEventWithArguments("Events.EndWonderReveal", nil, ...)
-end
-
-Events.EndWonderReveal.Add(EndWonderReveal)
-
 function EventPopupRequest(...)
     PrintEventWithArguments("Events.EventPopupRequest", nil, ...)
 end
@@ -641,18 +452,6 @@ function ExitToMainMenu(...)
 end
 
 Events.ExitToMainMenu.Add(ExitToMainMenu)
-
-function FaithChanged(...)
-    PrintEventWithArguments("Events.FaithChanged", nil, ...)
-end
-
-Events.FaithChanged.Add(FaithChanged)
-
-function FavorChanged(...)
-    PrintEventWithArguments("Events.FavorChanged", nil, ...)
-end
-
-Events.FavorChanged.Add(FavorChanged)
 
 function FeatureAddedToMap(...)
     PrintEventWithArguments("Events.FeatureAddedToMap", nil, ...)
@@ -684,12 +483,6 @@ end
 
 Events.FiraxisLiveActivate.Add(FiraxisLiveActivate)
 
-function FloodplainRevealed(...)
-    PrintEventWithArguments("Events.FloodplainRevealed", nil, ...)
-end
-
-Events.FloodplainRevealed.Add(FloodplainRevealed)
-
 function FrontEndPopup(...)
     PrintEventWithArguments("Events.FrontEndPopup", nil, ...)
 end
@@ -702,24 +495,12 @@ end
 
 Events.GameConfigChanged.Add(GameConfigChanged)
 
-function GameCoreEventPlaybackComplete(...)
-    PrintEventWithArguments("Events.GameCoreEventPlaybackComplete", nil, ...)
-end
-
-Events.GameCoreEventPlaybackComplete.Add(GameCoreEventPlaybackComplete)
-
 function GameCoreEventPublishComplete(...)
     PrintEventWithArguments("Events.GameCoreEventPublishComplete", nil, ...)
 end
 
 -- Spammy
 --Events.GameCoreEventPublishComplete.Add(GameCoreEventPublishComplete)
-
-function GameEraChanged(...)
-    PrintEventWithArguments("Events.GameEraChanged", nil, ...)
-end
-
-Events.GameEraChanged.Add(GameEraChanged)
 
 function GamePauseStateChanged(...)
     PrintEventWithArguments("Events.GamePauseStateChanged", nil, ...)
@@ -781,12 +562,6 @@ end
 
 Events.GovernorAssigned.Add(GovernorAssigned)
 
-function GovernorChanged(...)
-    PrintEventWithArguments("Events.GovernorChanged", nil, ...)
-end
-
-Events.GovernorChanged.Add(GovernorChanged)
-
 function GovernorEjected(...)
     PrintEventWithArguments("Events.GovernorEjected", nil, ...)
 end
@@ -804,12 +579,6 @@ function GovernorPromoted(...)
 end
 
 Events.GovernorPromoted.Add(GovernorPromoted)
-
-function GreatPeoplePointsChanged(...)
-    PrintEventWithArguments("Events.GreatPeoplePointsChanged", nil, ...)
-end
-
-Events.GreatPeoplePointsChanged.Add(GreatPeoplePointsChanged)
 
 function GreatWorkCreated(...)
     PrintEventWithArguments("Events.GreatWorkCreated", nil, ...)
@@ -842,34 +611,17 @@ end
 Events.ImprovementActivated.Add(ImprovementActivated)
 
 function ImprovementAddedToMap(...)
-    PrintEventWithArguments("Events.ImprovementAddedToMap", nil, ...)
+    -- locationX, locationY, improvementType, eImprovementOwner, resource, isPillaged, isWorked, bUnknown
+    local resource = select(5, ...)
+    local isPillaged = select(6, ...)
+    local isWorked = select(7, ...)
+    local bUnknown = select(8, ...)
+    if resource ~= -1 or isPillaged ~= 0 or isWorked ~= 0 or bUnknown ~= 0 then
+        PrintEventWithArguments("Events.ImprovementAddedToMap", nil, ...)
+    end
 end
 
 Events.ImprovementAddedToMap.Add(ImprovementAddedToMap)
-
-function ImprovementChanged(...)
-    PrintEventWithArguments("Events.ImprovementChanged", nil, ...)
-end
-
-Events.ImprovementChanged.Add(ImprovementChanged)
-
-function ImprovementRemovedFromMap(...)
-    PrintEventWithArguments("Events.ImprovementRemovedFromMap", nil, ...)
-end
-
-Events.ImprovementRemovedFromMap.Add(ImprovementRemovedFromMap)
-
-function ImprovementVisibilityChanged(...)
-    PrintEventWithArguments("Events.ImprovementVisibilityChanged", nil, ...)
-end
-
-Events.ImprovementVisibilityChanged.Add(ImprovementVisibilityChanged)
-
-function InfluenceChanged(...)
-    PrintEventWithArguments("Events.InfluenceChanged", nil, ...)
-end
-
-Events.InfluenceChanged.Add(InfluenceChanged)
 
 function InfluenceGiven(...)
     PrintEventWithArguments("Events.InfluenceGiven", nil, ...)
@@ -877,35 +629,11 @@ end
 
 Events.InfluenceGiven.Add(InfluenceGiven)
 
-function InputActionFinished(...)
-    PrintEventWithArguments("Events.InputActionFinished", nil, ...)
-end
-
-Events.InputActionFinished.Add(InputActionFinished)
-
-function InputActionStarted(...)
-    PrintEventWithArguments("Events.InputActionStarted", nil, ...)
-end
-
-Events.InputActionStarted.Add(InputActionStarted)
-
-function InputActionTriggered(...)
-    PrintEventWithArguments("Events.InputActionTriggered", nil, ...)
-end
-
-Events.InputActionTriggered.Add(InputActionTriggered)
-
 function InputGestureRecorded(...)
     PrintEventWithArguments("Events.InputGestureRecorded", nil, ...)
 end
 
 Events.InputGestureRecorded.Add(InputGestureRecorded)
-
-function InterfaceModeChanged(...)
-    PrintEventWithArguments("Events.InterfaceModeChanged", nil, ...)
-end
-
-Events.InterfaceModeChanged.Add(InterfaceModeChanged)
 
 function KickVoteComplete(...)
     PrintEventWithArguments("Events.KickVoteComplete", nil, ...)
@@ -942,30 +670,6 @@ function LeaveGameComplete(...)
 end
 
 Events.LeaveGameComplete.Add(LeaveGameComplete)
-
-function LensChanged(...)
-    PrintEventWithArguments("Events.LensChanged", nil, ...)
-end
-
-Events.LensChanged.Add(LensChanged)
-
-function LensLayerOff(...)
-    PrintEventWithArguments("Events.LensLayerOff", nil, ...)
-end
-
-Events.LensLayerOff.Add(LensLayerOff)
-
-function LensLayerOn(...)
-    PrintEventWithArguments("Events.LensLayerOn", nil, ...)
-end
-
-Events.LensLayerOn.Add(LensLayerOn)
-
-function LevyCounterChanged(...)
-    PrintEventWithArguments("Events.LevyCounterChanged", nil, ...)
-end
-
-Events.LevyCounterChanged.Add(LevyCounterChanged)
 
 function LoadComplete(...)
     PrintEventWithArguments("Events.LoadComplete", nil, ...)
@@ -1027,12 +731,6 @@ function MapMinMajorPlayersChanged(...)
 end
 
 Events.MapMinMajorPlayersChanged.Add(MapMinMajorPlayersChanged)
-
-function MapYieldsChanged(...)
-    PrintEventWithArguments("Events.MapYieldsChanged", nil, ...)
-end
-
-Events.MapYieldsChanged.Add(MapYieldsChanged)
 
 function MarketingPushDataUpdated(...)
     PrintEventWithArguments("Events.MarketingPushDataUpdated", nil, ...)
@@ -1220,24 +918,6 @@ end
 
 Events.NaturalWonderRevealed.Add(NaturalWonderRevealed)
 
-function NotificationActivated(...)
-    PrintEventWithArguments("Events.NotificationActivated", nil, ...)
-end
-
-Events.NotificationActivated.Add(NotificationActivated)
-
-function NotificationAdded(...)
-    PrintEventWithArguments("Events.NotificationAdded", nil, ...)
-end
-
-Events.NotificationAdded.Add(NotificationAdded)
-
-function NotificationDismissed(...)
-    PrintEventWithArguments("Events.NotificationDismissed", nil, ...)
-end
-
-Events.NotificationDismissed.Add(NotificationDismissed)
-
 function NotificationRefreshRequested(...)
     PrintEventWithArguments("Events.NotificationRefreshRequested", nil, ...)
 end
@@ -1310,12 +990,6 @@ end
 
 Events.PlayerDestroyed.Add(PlayerDestroyed)
 
-function PlayerEraChanged(...)
-    PrintEventWithArguments("Events.PlayerEraChanged", nil, ...)
-end
-
-Events.PlayerEraChanged.Add(PlayerEraChanged)
-
 function PlayerEraTransitionBegins(...)
     PrintEventWithArguments("Events.PlayerEraTransitionBegins", nil, ...)
 end
@@ -1333,18 +1007,6 @@ function PlayerIntroduced(...)
 end
 
 Events.PlayerIntroduced.Add(PlayerIntroduced)
-
-function PlayerOperationComplete(...)
-    PrintEventWithArguments("Events.PlayerOperationComplete", nil, ...)
-end
-
-Events.PlayerOperationComplete.Add(PlayerOperationComplete)
-
-function PlayerResourceChanged(...)
-    PrintEventWithArguments("Events.PlayerResourceChanged", nil, ...)
-end
-
-Events.PlayerResourceChanged.Add(PlayerResourceChanged)
 
 function PlayerRestored(...)
     PrintEventWithArguments("Events.PlayerRestored", nil, ...)
@@ -1374,35 +1036,11 @@ end
 
 --Events.PlayerVersionMismatchEvent.Add(PlayerVersionMismatchEvent)
 
-function PlotMarkerChanged(...)
-    PrintEventWithArguments("Events.PlotMarkerChanged", nil, ...)
-end
-
-Events.PlotMarkerChanged.Add(PlotMarkerChanged)
-
 function PlotPropertyChanged(...)
     PrintEventWithArguments("Events.PlotPropertyChanged", nil, ...)
 end
 
 Events.PlotPropertyChanged.Add(PlotPropertyChanged)
-
-function PlotVisibilityChanged(...)
-    PrintEventWithArguments("Events.PlotVisibilityChanged", nil, ...)
-end
-
-Events.PlotVisibilityChanged.Add(PlotVisibilityChanged)
-
-function PlotYieldChanged(...)
-    PrintEventWithArguments("Events.PlotYieldChanged", nil, ...)
-end
-
-Events.PlotYieldChanged.Add(PlotYieldChanged)
-
-function PopupActivated(...)
-    PrintEventWithArguments("Events.PopupActivated", nil, ...)
-end
-
-Events.PopupActivated.Add(PopupActivated)
 
 function PostTourismBomb(...)
     PrintEventWithArguments("Events.PostTourismBomb", nil, ...)
@@ -1446,24 +1084,6 @@ end
 
 Events.ReligionFounded.Add(ReligionFounded)
 
-function RemotePlayerTurnBegin(...)
-    PrintEventWithArguments("Events.RemotePlayerTurnBegin", nil, ...)
-end
-
-Events.RemotePlayerTurnBegin.Add(RemotePlayerTurnBegin)
-
-function RemotePlayerTurnEnd(...)
-    PrintEventWithArguments("Events.RemotePlayerTurnEnd", nil, ...)
-end
-
-Events.RemotePlayerTurnEnd.Add(RemotePlayerTurnEnd)
-
-function ResearchChanged(...)
-    PrintEventWithArguments("Events.ResearchChanged", nil, ...)
-end
-
-Events.ResearchChanged.Add(ResearchChanged)
-
 function OnResearchCompleted(...)
     local argNames = {"?", "iTech"}
     PrintEventWithArguments("Events.ResearchCompleted", argNames, ...)
@@ -1483,12 +1103,6 @@ end
 
 Events.ResearchYieldChanged.Add(ResearchYieldChanged)
 
-function ResourceAddedToMap(...)
-    PrintEventWithArguments("Events.ResourceAddedToMap", nil, ...)
-end
-
-Events.ResourceAddedToMap.Add(ResourceAddedToMap)
-
 function ResourceChanged(...)
     PrintEventWithArguments("Events.ResourceChanged", nil, ...)
 end
@@ -1500,24 +1114,6 @@ function ResourceRemovedFromMap(...)
 end
 
 Events.ResourceRemovedFromMap.Add(ResourceRemovedFromMap)
-
-function ResourceVisibilityChanged(...)
-    PrintEventWithArguments("Events.ResourceVisibilityChanged", nil, ...)
-end
-
-Events.ResourceVisibilityChanged.Add(ResourceVisibilityChanged)
-
-function RouteAddedToMap(...)
-    PrintEventWithArguments("Events.RouteAddedToMap", nil, ...)
-end
-
-Events.RouteAddedToMap.Add(RouteAddedToMap)
-
-function RouteChanged(...)
-    PrintEventWithArguments("Events.RouteChanged", nil, ...)
-end
-
-Events.RouteChanged.Add(RouteChanged)
 
 function RouteRemovedFromMap(...)
     PrintEventWithArguments("Events.RouteRemovedFromMap", nil, ...)
@@ -1639,35 +1235,11 @@ end
 
 Events.TradeRouteCapacityChanged.Add(TradeRouteCapacityChanged)
 
-function TreasuryChanged(...)
-    PrintEventWithArguments("Events.TreasuryChanged", nil, ...)
-end
-
-Events.TreasuryChanged.Add(TreasuryChanged)
-
-function TurnBegin(...)
-    PrintEventWithArguments("Events.TurnBegin", nil, ...)
-end
-
-Events.TurnBegin.Add(TurnBegin)
-
-function TurnEnd(...)
-    PrintEventWithArguments("Events.TurnEnd", nil, ...)
-end
-
-Events.TurnEnd.Add(TurnEnd)
-
 function TurnTimerUpdated(...)
     PrintEventWithArguments("Events.TurnTimerUpdated", nil, ...)
 end
 
 Events.TurnTimerUpdated.Add(TurnTimerUpdated)
-
-function UIIdle(...)
-    PrintEventWithArguments("Events.UIIdle", nil, ...)
-end
-
-Events.UIIdle.Add(UIIdle)
 
 function UnitAbilityGained(...)
     PrintEventWithArguments("Events.UnitAbilityGained", nil, ...)
@@ -1687,19 +1259,6 @@ end
 
 Events.UnitActivate.Add(UnitActivate)
 
-function UnitActivityChanged(...)
-    PrintEventWithArguments("Events.UnitActivityChanged", nil, ...)
-end
-
-Events.UnitActivityChanged.Add(UnitActivityChanged)
-
-function OnUnitAddedToMap(...)
-    local argNames = {"playerID", "unitID", "iX", "iY"}
-    PrintEventWithArguments("Events.UnitAddedToMap", argNames, ...)
-end
-
-Events.UnitAddedToMap.Add(OnUnitAddedToMap)
-
 function UnitArtifactChanged(...)
     PrintEventWithArguments("Events.UnitArtifactChanged", nil, ...)
 end
@@ -1712,23 +1271,11 @@ end
 
 Events.UnitCaptured.Add(UnitCaptured)
 
-function UnitChargesChanged(...)
-    PrintEventWithArguments("Events.UnitChargesChanged", nil, ...)
-end
-
-Events.UnitChargesChanged.Add(UnitChargesChanged)
-
 function UnitCommandStarted(...)
     PrintEventWithArguments("Events.UnitCommandStarted", nil, ...)
 end
 
 Events.UnitCommandStarted.Add(UnitCommandStarted)
-
-function UnitDamageChanged(...)
-    PrintEventWithArguments("Events.UnitDamageChanged", nil, ...)
-end
-
-Events.UnitDamageChanged.Add(UnitDamageChanged)
 
 function UnitEmbarkedStateChanged(...)
     PrintEventWithArguments("Events.UnitEmbarkedStateChanged", nil, ...)
@@ -1786,66 +1333,6 @@ end
 
 Events.UnitKilledInCombat.Add(UnitKilledInCombat)
 
-function UnitMoveComplete(...)
-    PrintEventWithArguments("Events.UnitMoveComplete", nil, ...)
-end
-
-Events.UnitMoveComplete.Add(UnitMoveComplete)
-
-function UnitMoved(...)
-    PrintEventWithArguments("Events.UnitMoved", nil, ...)
-end
-
-Events.UnitMoved.Add(UnitMoved)
-
-function UnitMovementPointsChanged(...)
-    PrintEventWithArguments("Events.UnitMovementPointsChanged", nil, ...)
-end
-
-Events.UnitMovementPointsChanged.Add(UnitMovementPointsChanged)
-
-function UnitMovementPointsCleared(...)
-    PrintEventWithArguments("Events.UnitMovementPointsCleared", nil, ...)
-end
-
-Events.UnitMovementPointsCleared.Add(UnitMovementPointsCleared)
-
-function UnitMovementPointsRestored(...)
-    PrintEventWithArguments("Events.UnitMovementPointsRestored", nil, ...)
-end
-
-Events.UnitMovementPointsRestored.Add(UnitMovementPointsRestored)
-
-function UnitOperationAdded(...)
-    PrintEventWithArguments("Events.UnitOperationAdded", nil, ...)
-end
-
-Events.UnitOperationAdded.Add(UnitOperationAdded)
-
-function UnitOperationDeactivated(...)
-    PrintEventWithArguments("Events.UnitOperationDeactivated", nil, ...)
-end
-
-Events.UnitOperationDeactivated.Add(UnitOperationDeactivated)
-
-function UnitOperationSegmentComplete(...)
-    PrintEventWithArguments("Events.UnitOperationSegmentComplete", nil, ...)
-end
-
-Events.UnitOperationSegmentComplete.Add(UnitOperationSegmentComplete)
-
-function UnitOperationStarted(...)
-    PrintEventWithArguments("Events.UnitOperationStarted", nil, ...)
-end
-
-Events.UnitOperationStarted.Add(UnitOperationStarted)
-
-function UnitOperationsCleared(...)
-    PrintEventWithArguments("Events.UnitOperationsCleared", nil, ...)
-end
-
-Events.UnitOperationsCleared.Add(UnitOperationsCleared)
-
 function UnitPromoted(...)
     PrintEventWithArguments("Events.UnitPromoted", nil, ...)
 end
@@ -1858,41 +1345,11 @@ end
 
 Events.UnitPromotionAvailable.Add(UnitPromotionAvailable)
 
-function UnitRemovedFromMap(...)
-    PrintEventWithArguments("Events.UnitRemovedFromMap", nil, ...)
-end
-
-Events.UnitRemovedFromMap.Add(UnitRemovedFromMap)
-
-function UnitSelectionChanged(...)
-    PrintEventWithArguments("Events.UnitSelectionChanged", nil, ...)
-end
-
-Events.UnitSelectionChanged.Add(UnitSelectionChanged)
-
-function UnitSimPositionChanged(...)
-    PrintEventWithArguments("Events.UnitSimPositionChanged", nil, ...)
-end
-
-Events.UnitSimPositionChanged.Add(UnitSimPositionChanged)
-
-function UnitTeleported(...)
-    PrintEventWithArguments("Events.UnitTeleported", nil, ...)
-end
-
-Events.UnitTeleported.Add(UnitTeleported)
-
 function UnitUpgraded(...)
     PrintEventWithArguments("Events.UnitUpgraded", nil, ...)
 end
 
 Events.UnitUpgraded.Add(UnitUpgraded)
-
-function UnitVisibilityChanged(...)
-    PrintEventWithArguments("Events.UnitVisibilityChanged", nil, ...)
-end
-
-Events.UnitVisibilityChanged.Add(UnitVisibilityChanged)
 
 function UpdateGraphicsOptions(...)
     PrintEventWithArguments("Events.UpdateGraphicsOptions", nil, ...)
@@ -2032,12 +1489,6 @@ end
 
 Events.WorldRenderViewChanged.Add(WorldRenderViewChanged)
 
-function WorldTextMessage(...)
-    PrintEventWithArguments("Events.WorldTextMessage", nil, ...)
-end
-
-Events.WorldTextMessage.Add(WorldTextMessage)
-
 function BuildingConstructed(...)
     -- arguments used to include bIsGold and bIsFaith, but not sure
     -- there is a boolean where bIsGold exists, but bIsFaith is nil
@@ -2064,12 +1515,6 @@ function CityBuilt(...)
 end
 
 GameEvents.CityBuilt.Add(CityBuilt)
-
-function CityConquered(...)
-    PrintEventWithArguments("GameEvents.CityConquered", nil, ...)
-end
-
-GameEvents.CityConquered.Add(CityConquered)
 
 function CivRoyale_GetSafeZone(...)
     PrintEventWithArguments("GameEvents.CivRoyale_GetSafeZone", nil, ...)
@@ -2101,12 +1546,6 @@ end
 
 GameEvents.HasFourCities.Add(HasFourCities)
 
-function OnCityPopulationChanged(...)
-    PrintEventWithArguments("GameEvents.OnCityPopulationChanged", nil, ...)
-end
-
-GameEvents.OnCityPopulationChanged.Add(OnCityPopulationChanged)
-
 function OnCivicCulturevated(...)
     PrintEventWithArguments("GameEvents.OnCivicCulturevated", nil, ...)
 end
@@ -2126,12 +1565,6 @@ function OnDistrictConstructed(...)
 end
 
 GameEvents.OnDistrictConstructed.Add(OnDistrictConstructed)
-
-function OnFaithEarned(...)
-    PrintEventWithArguments("GameEvents.OnFaithEarned", nil, ...)
-end
-
-GameEvents.OnFaithEarned.Add(OnFaithEarned)
 
 function OnGameTurnStarted(...)
     PrintEventWithArguments("GameEvents.OnGameTurnStarted", nil, ...)
@@ -2181,12 +1614,6 @@ end
 
 GameEvents.OnPlayerTurnEnded.Add(OnPlayerTurnEnded)
 
-function OnUnitMoved(...)
-    PrintEventWithArguments("GameEvents.OnUnitMoved", nil, ...)
-end
-
-GameEvents.OnUnitMoved.Add(OnUnitMoved)
-
 function OnUnitRetreated(...)
     PrintEventWithArguments("GameEvents.OnUnitRetreated", nil, ...)
 end
@@ -2204,18 +1631,6 @@ function PiratesScenario_DeleteUnitsAtGoal(...)
 end
 
 GameEvents.PiratesScenario_DeleteUnitsAtGoal.Add(PiratesScenario_DeleteUnitsAtGoal)
-
-function PlayerTurnStartComplete(...)
-    PrintEventWithArguments("GameEvents.PlayerTurnStartComplete", nil, ...)
-end
-
-GameEvents.PlayerTurnStartComplete.Add(PlayerTurnStartComplete)
-
-function PlayerTurnStarted(...)
-    PrintEventWithArguments("GameEvents.PlayerTurnStarted", nil, ...)
-end
-
-GameEvents.PlayerTurnStarted.Add(PlayerTurnStarted)
 
 function PlotPropertyChanged(...)
     PrintEventWithArguments("GameEvents.PlotPropertyChanged", nil, ...)
@@ -2378,18 +1793,6 @@ function TradeRoutePlundered(...)
 end
 
 GameEvents.TradeRoutePlundered.Add(TradeRoutePlundered)
-
-function UnitCreated(...)
-    PrintEventWithArguments("GameEvents.UnitCreated", nil, ...)
-end
-
-GameEvents.UnitCreated.Add(UnitCreated)
-
-function UnitInitialized(...)
-    PrintEventWithArguments("GameEvents.UnitInitialized", nil, ...)
-end
-
-GameEvents.UnitInitialized.Add(UnitInitialized)
 
 function UnitTriggerGoodyHut(...)
     PrintEventWithArguments("GameEvents.UnitTriggerGoodyHut", nil, ...)
@@ -3776,12 +3179,6 @@ function NaturalWonderPopup_Shown(...)
 end
 
 LuaEvents.NaturalWonderPopup_Shown.Add(NaturalWonderPopup_Shown)
-
-function NewGameInitialized(...)
-    PrintEventWithArguments("LuaEvents.NewGameInitialized", nil, ...)
-end
-
-LuaEvents.NewGameInitialized.Add(NewGameInitialized)
 
 function NotificationPanel_ChooseProduction(...)
     PrintEventWithArguments("LuaEvents.NotificationPanel_ChooseProduction", nil, ...)
