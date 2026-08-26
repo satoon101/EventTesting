@@ -1,9 +1,41 @@
 {
   "EventTesting": {
     "Events": {
+      "AllianceAvailable": {
+        "Arguments": {
+          "1": "the id of one of the players that formed the alliance",
+          "2": "the id of the other player that formed the alliance",
+          "3": "the type of alliance"
+        },
+        "Fires": "when a new alliance is formed between 2 players"
+      },
+      "BarbarianClanConversionDisabled": {
+        "Arguments": {
+          "1": "the id of the clan",
+          "2": "the x coordinate of the plot",
+          "3": "the y coordinate of the plot"
+        },
+        "Fires": "when a barbarian clan is no longer able to become a city-state"
+      },
+      "BarbarianSpottedCity": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit (barbarian civ)",
+          "2": "the id of the unit (barbarian unit)",
+          "3": "the id of the player that owns the city",
+          "4": "the id of the city"
+        },
+        "Fires": "when a barbarian unit moves to a place where it can see a city"
+      },
       "BeginWonderReveal": {
         "Arguments": null,
         "Fires": "when a wonder is found by a player"
+      },
+      "BeliefAdded": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the belief"
+        },
+        "Fires": "when a player adds a new religious belief"
       },
       "BuildingAddedToMap": {
         "Arguments": {
@@ -29,6 +61,12 @@
         },
         "Fires": "when the construction or state of a building changes on a plot"
       },
+      "CameraAnimationStopped": {
+        "Arguments": {
+          "1": "the name of the animation"
+        },
+        "Fires": "when a cinematic camera movement has ceased"
+      },
       "Camera_Updated": {
         "Arguments": {
           "1": "x coordinate",
@@ -37,12 +75,58 @@
         },
         "Fires": "when the camera is moved to a different vantage point"
       },
+      "CapitalCityChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city that is now the capital"
+        },
+        "Fires": "when a civilization chooses a new capital city",
+        "Notes": [
+          "also fired upon settling of first city"
+        ]
+      },
+      "CityAddedToMap": {
+        "Arguments": {
+          "1": "the id of the player that created the city",
+          "2": "the id of the city",
+          "3": "the x coordinate of the plot",
+          "4": "the y coordinate of the plot"
+        },
+        "Fires": "when a city is added to the map"
+      },
+      "CityCommandStarted": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the id of the player that owns the district",
+          "4": "the id of the district",
+          "5": "the command type",
+          "6": "the argument for the command"
+        },
+        "Fires": "when a city executes a command"
+      },
+      "CityDefenseStatusChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the value of the fortification hit points for the city (always 400 in testing)"
+        },
+        "Fires": "when a city's defense is updated (needs further testing)"
+      },
       "CityFocusChanged": {
         "Arguments": {
           "1": "the id of the player that owns the city",
           "2": "the id of the city"
         },
         "Fires": "when the focus for a city is changed (ie feed/starve)"
+      },
+      "CityInitialized": {
+        "Arguments": {
+          "1": "the id of the player that established the city",
+          "2": "the id of the city",
+          "3": "the x coordinate of the plot where the city was established",
+          "4": "the y coordinate of the plot where the city was established"
+        },
+        "Fires": "when a city is created"
       },
       "CityLoyaltyChanged": {
         "Arguments": {
@@ -51,6 +135,24 @@
         },
         "Fires": "when the loyalty of a city has changed"
       },
+      "CityMadePurchase": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the x coordinate of the city (need to test if this is where the purchase is made)",
+          "4": "the y coordinate of the city (need to test if this is where the purchase is made)",
+          "5": "the type of purchase (district/building/unit)",
+          "6": "the sub type of purchase (the type of district/building/unit)"
+        },
+        "Fires": "when a purchase is made in a city"
+      },
+      "CityNameChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city"
+        },
+        "Fires": "when a city changes its name (also fires on city creation, loyalty change, and conquered)"
+      },
       "CityPopulationChanged": {
         "Arguments": {
           "1": "the id of the player that owns the city",
@@ -58,6 +160,13 @@
           "3": "the new value for the population"
         },
         "Fires": "when the population of a city changes (including on creation)"
+      },
+      "CityPowerChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city"
+        },
+        "Fires": "when the power supply or consumption changes for a city"
       },
       "CityProductionChanged": {
         "Arguments": {
@@ -99,6 +208,30 @@
         },
         "Fires": "when a city's production is changes/updated"
       },
+      "CityProjectCompleted": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city that completed the project",
+          "3": "the index of the project",
+          "4": "the id of the building (always -1 in testing)",
+          "5": "the x coordinate (always -9999 in testing)",
+          "6": "the y coordinate (always -9999 in testing)",
+          "7": "boolean representing if the project was canceled"
+        },
+        "Fires": "when a city finishes producing a project"
+      },
+      "CityProjectCompletedNarrative": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city that completed the project",
+          "3": "the index of the project",
+          "4": "the id of the building (always -1 in testing)",
+          "5": "the x coordinate (always -9999 in testing)",
+          "6": "the y coordinate (always -9999 in testing)",
+          "7": "boolean representing if the project was canceled"
+        },
+        "Fires": "when a city finishes producing a project"
+      },
       "CityReligionChanged": {
         "Arguments": {
           "1": "the id of the player that owns the city",
@@ -114,6 +247,16 @@
         },
         "Fires": "when the number of followers for any religion change for a city"
       },
+      "CityRemovedFromMap": {
+        "Arguments": {
+          "1": "the id of the player that owned the city",
+          "2": "the id of the city"
+        },
+        "Fires": "when a city is removed from the map",
+        "Notes": [
+          "also fires when a city is overtaken by loyalty or conquest"
+        ]
+      },
       "CitySelectionChanged": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -125,6 +268,14 @@
           "7": "boolean to represent if the city can accept a new command"
         },
         "Fires": "when a new city is selected"
+      },
+      "CitySiegeStatusChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "boolean that represents if the city is now under siege"
+        },
+        "Fires": "when a city enters or exits an 'under siege' state"
       },
       "CityTileOwnershipChanged": {
         "Arguments": {
@@ -159,6 +310,24 @@
         },
         "Fires": "when a city's visibility level changes"
       },
+      "CityWorkerChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the x coordinate of the plot that was assigned a worker",
+          "4": "the y coordinate of the plot that was assigned a worker"
+        },
+        "Fires": "when the tile-assignment state changes within a city"
+      },
+      "CivicBoostTriggered": {
+        "Arguments": {
+          "1": "the id of the player that received the inspiration",
+          "2": "the index of the civic that was boosted",
+          "3": "unknown",
+          "4": "unknown (0 in every instance but 1 in testing)"
+        },
+        "Fires": "when a player receives an inspiration (civic boost)"
+      },
       "CivicChanged": {
         "Arguments": {
           "1": "the id of the player",
@@ -166,13 +335,83 @@
         },
         "Fires": "when a player selects a new civic for cultural research"
       },
+      "CivicCompleted": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the civic",
+          "3": "boolean that represents if the civic research was canceled (always false in testing)"
+        },
+        "Fires": "when a civic has been fully researched"
+      },
+      "CivicQueueChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a new civic queue path is selected by a player"
+      },
       "CivicsUnlocked": {
         "Arguments": null,
         "Fires": "when a civic is unlocked? requires further testing"
       },
+      "CombatVisBegin": {
+        "Arguments": {
+          "1": "table holding information on the combatants"
+        },
+        "Fires": "when the visual presentation of a combat encounter begins"
+      },
+      "CombatVisEnd": {
+        "Arguments": {
+          "1": "table holding information on the combatants"
+        },
+        "Fires": "when the visual presentation of a combat encounter ends"
+      },
+      "CulturalIdentityCityConverted": {
+        "Arguments": {
+          "1": "the id of the new owner (Free City civ)",
+          "2": "the id of the city",
+          "3": "the id of the player that originally owned the city",
+          "4": "unknown integer value (always 0)"
+        },
+        "Fires": "when a city's loyalty drops to 0 and becomes a Free City"
+      },
+      "CulturalIdentityConversionOutcomeChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the index of the outcome (always 2/rebellion)"
+        },
+        "Fires": "when a city's loyalty flips to rebellion"
+      },
+      "CultureYieldChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a player's culture per turn shifts up or down"
+      },
       "CycleUnitSelectionRequest": {
         "Arguments": null,
         "Fires": "when unit selection cycles to the next unit"
+      },
+      "DiplomacyDealEnacted": {
+        "Arguments": {
+          "1": "the id of one of the players who struck a deal",
+          "2": "the id of the other player that struck the deal"
+        },
+        "Fires": "when a deal is struck between 2 civilizations"
+      },
+      "DiplomacyDeclareWar": {
+        "Arguments": {
+          "1": "the id of the player that declared war",
+          "2": "the id of the player that war was declared upon"
+        },
+        "Fires": "when a player declares war on another player"
+      },
+      "DiplomacyMakePeace": {
+        "Arguments": {
+          "1": "the id of one of the players that made peace",
+          "2": "the id of the other player that made peace"
+        },
+        "Fires": "when players sign a peace agreement to end a war"
       },
       "DiplomacyMeet": {
         "Arguments": {
@@ -187,6 +426,15 @@
           "2": "the id of the other civ player"
         },
         "Fires": "when 2 major civs meet"
+      },
+      "DiplomacyRelationshipChanged": {
+        "Arguments": {
+          "1": "the id of the first civ player",
+          "2": "the id of the other civ player",
+          "3": "the new relationship type",
+          "4": "unknown boolean (always true in testing)"
+        },
+        "Fires": "when the state of diplomatic relations changes between leaders"
       },
       "DiplomacySessionClosed": {
         "Arguments": {
@@ -234,6 +482,48 @@
         },
         "Fires": "when the progress changes for a district being built/pillaged/repaired"
       },
+      "DistrictCombatChanged": {
+        "Arguments": {
+          "1": "the sub type of event",
+          "2": "the id of the player that owns the district",
+          "3": "the id of the district"
+        },
+        "Fires": "when a garrisoned city or Encampment attacks or is attacked by an enemy unit"
+      },
+      "DistrictDamageChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the district",
+          "2": "the id of the district",
+          "3": "the type of damage",
+          "4": "the new amount of damage",
+          "5": "the previous amount of damage"
+        },
+        "Fires": "when a district incurs damage or heals"
+      },
+      "DistrictPillaged": {
+        "Arguments": {
+          "1": "the id of the player that owns the district",
+          "2": "the id of the district",
+          "3": "the id of the city",
+          "4": "the x coordinate of the district",
+          "5": "the y coordinate of the district",
+          "6": "the index of the type of district",
+          "7": "the percent complete for the district",
+          "8": "boolean representing the pillaged state of the district"
+        },
+        "Fires": "when the pillaged flag changes for a district"
+      },
+      "DistrictRemovedFromMap": {
+        "Arguments": {
+          "1": "the id of the player that owns the district",
+          "2": "the id of the district",
+          "3": "the id of the city",
+          "4": "the x coordinate of the district",
+          "5": "the y coordinate of the district",
+          "6": "the index of the type of district"
+        },
+        "Fires": "when a district is removed from the map"
+      },
       "DistrictUnitsChanged": {
         "Arguments": {
           "1": "the id of the player that owns the district",
@@ -252,6 +542,28 @@
       "EmergenciesUpdated": {
         "Arguments": null,
         "Fires": "when emergency tracking data is updated? requires further inquiry"
+      },
+      "EmergencyAvailable": {
+        "Arguments": {
+          "1": "the id of the player targeted by the emergency",
+          "2": "the index of the emergency type",
+          "3": "the turn number"
+        },
+        "Fires": "?",
+        "Notes": [
+          "this event only fired 10 times with 2 different sets of arguments"
+        ]
+      },
+      "EmergencyStarted": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the id of the targeted player",
+          "3": "the turn number"
+        },
+        "Fires": "?",
+        "Notes": [
+          "this event only fired 6 times with 2 different sets of arguments"
+        ]
       },
       "EndTurnBlockingChanged": {
         "Arguments": {
@@ -288,6 +600,33 @@
         },
         "Fires": "when a player's diplomatic favor balance is changed"
       },
+      "FeatureAddedToMap": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot"
+        },
+        "Fires": "when a feature is added to the map"
+      },
+      "FeatureChanged": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot"
+        },
+        "Fires": "when a feature is on the map is changed"
+      },
+      "FeatureRemovedFromMap": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot"
+        },
+        "Fires": "when a feature is removed from the map"
+      },
+      "FinishedGameplayContentConfigure": {
+        "Arguments": {
+          "1": "a table storing data regarding the results of the refresh"
+        },
+        "Fires": "when the game finishes refreshing content in the lobby"
+      },
       "FloodplainRevealed": {
         "Arguments": {
           "1": "the x coordinate of the plot",
@@ -307,18 +646,134 @@
         },
         "Fires": "when the game moves to a new era"
       },
-      "GovernorChanged": {
+      "GeothermalFissureRevealed": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "needs further investigation"
+        },
+        "Fires": "when a player first finds a geothermal fissure plot",
+        "Notes": [
+          "core files imply the 3rd argument is the player, but testing values were only 0 and 2",
+          "AI states the 3rd argument is the feature id"
+        ]
+      },
+      "GoodyHutReward": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit that activated the goody hut",
+          "2": "the id of the unit that activated the goody hut",
+          "3": "the type of reward granted",
+          "4": "the sub type of the reward granted"
+        },
+        "Fires": "when a goody hut reward is granted"
+      },
+      "GovDistrictPolicyUnlocked": {
         "Arguments": {
           "1": "the id of the player",
+          "2": "the index of the policy card"
+        },
+        "Fires": "when a player unlocks a Legacy Policy card"
+      },
+      "GovernmentChanged": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index for the type of governmane"
+        },
+        "Fires": "when a player chooses a new form of government"
+      },
+      "GovernmentPolicyChanged": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the policy chosen"
+        },
+        "Fires": "when a player confirms policy changes",
+        "Notes": [
+          "will fire multiple times, once for each policy"
+        ]
+      },
+      "GovernmentPolicyObsoleted": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the policy"
+        },
+        "Fires": "when a policy becomes obsolete for a player"
+      },
+      "GovernorAppointed": {
+        "Arguments": {
+          "1": "the id of the player that owns the governor",
+          "2": "the index of the governor"
+        },
+        "Fires": "when a new governor is selected to be appointed to a city"
+      },
+      "GovernorAssigned": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the id of the player that owns the governor",
+          "4": "the index of the governor"
+        },
+        "Fires": "when a player assigns a governor to a city"
+      },
+      "GovernorChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the governor",
           "2": "the id of the governor"
         },
         "Fires": "any time a governor is appointed/reassigned/removed"
+      },
+      "GovernorEjected": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the id of the player that owns the governor",
+          "4": "the index of the governor"
+        },
+        "Fires": "when a governor is forcibly removed from a city due to spy, conquest, or loyalty"
+      },
+      "GovernorPointsChanged": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the change in points"
+        },
+        "Fires": "when the number of governor points changes for a player"
+      },
+      "GovernorPromoted": {
+        "Arguments": {
+          "1": "the id of the player that owns the governor",
+          "2": "the index of the governor",
+          "3": "the index of the promotion"
+        },
+        "Fires": "when a player adds a promotion to a governor"
       },
       "GreatPeoplePointsChanged": {
         "Arguments": {
           "1": "the id of the player"
         },
         "Fires": "when the great person points for a player is updated"
+      },
+      "GreatWorkCreated": {
+        "Arguments": {
+          "1": "the id of the player that owns the great work",
+          "2": "the id of the unit that created the great work",
+          "3": "the x coordinate of the building that houses the great work",
+          "4": "the y coordinate of the building that houses the great work",
+          "5": "the index of the type of building that houses the great work",
+          "6": "the index of the great work"
+        },
+        "Fires": "when a new great work is created"
+      },
+      "ImprovementActivated": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "the id of the player that owns the unit",
+          "4": "the id of the unit that activated the improvement",
+          "5": "the type of improvement",
+          "6": "the owner of the improvement",
+          "7": "the type of activation",
+          "8": "the value of the activation"
+        },
+        "Fires": "when a unit completes a mechanic for the improvement"
       },
       "ImprovementAddedToMap": {
         "Arguments": {
@@ -369,6 +824,13 @@
         },
         "Fires": "when a player's influence count changes (add/subtract)"
       },
+      "InfluenceGiven": {
+        "Arguments": {
+          "1": "the id of the city state player",
+          "2": "the id of the civ player"
+        },
+        "Fires": "when a player adds influence on a city state"
+      },
       "InputActionFinished": {
         "Arguments": {
           "1": "the id of the action",
@@ -398,6 +860,12 @@
         },
         "Fires": "when transitioning between standard camera interaction to a targeted/selection mode"
       },
+      "LeaderAnimationComplete": {
+        "Arguments": {
+          "1": "the name of the animation"
+        },
+        "Fires": "when a leader animation has been shown to the local/human player"
+      },
       "LensChanged": {
         "Arguments": {
           "1": "the name of the previous lens",
@@ -423,6 +891,21 @@
         },
         "Fires": "when the counter for levying a city-state updates"
       },
+      "LoadComplete": {
+        "Arguments": {
+          "1": "the result code (always 0)",
+          "2": "the save type (always 1)",
+          "3": "the bitwise flags",
+          "4": "the file type"
+        },
+        "Fires": "when a new save file has been successfully loaded"
+      },
+      "LoadGameViewStateDone": {
+        "Arguments": {
+          "1": "integer boolean for state ready (always 1)"
+        },
+        "Fires": "when a game is ready for a human to click on the Continue Game button"
+      },
       "LocalPlayerTurnBegin": {
         "Arguments": null,
         "Fires": "when the local player's turn begins"
@@ -434,6 +917,27 @@
       "MapYieldsChanged": {
         "Arguments": null,
         "Fires": "when a systemic change causes a recalculation or update of tile yields across the map"
+      },
+      "MultiplayerPlayerConnected": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a human player is connected to the server"
+      },
+      "MultiplayerSnapshotProcessed": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "needs further investigation"
+      },
+      "NaturalWonderRevealed": {
+        "Arguments": {
+          "1": "the x coordinate of the wonder",
+          "2": "the y coordinate of the wonder",
+          "3": "the index of the wonder",
+          "4": "boolean representing if this is the first time wonder was found (always true for testing)"
+        },
+        "Fires": "when a player discovers a new natural wonder"
       },
       "NotificationActivated": {
         "Arguments": {
@@ -457,12 +961,89 @@
         },
         "Fires": "when a new notification is dismissed"
       },
+      "NotificationRefreshRequested": {
+        "Arguments": {
+          "1": "the id of the player that the notification is for (always -1)",
+          "2": "the id of the notification (always -1)"
+        },
+        "Fires": "when a system flush for notifications is requested"
+      },
+      "ObjectPairing": {
+        "Arguments": {
+          "1": "the type of pairing",
+          "2": "the id of the player that owns the parent",
+          "3": "the index of the type of the parent",
+          "4": "the id of the parent",
+          "5": "the id of the player that owns the child",
+          "6": "the index of the type of the child",
+          "7": "the id of the child"
+        },
+        "Fires": "needs more testing"
+      },
+      "PantheonFounded": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the pantheon"
+        },
+        "Fires": "when a player selects a pantheon"
+      },
+      "PhaseBegin": {
+        "Arguments": {
+          "1": "the index of the phase"
+        },
+        "Fires": "when a new phase is started during gameplay",
+        "Notes": [
+          "0 = pre-process for new turn",
+          "1 = player turn is active",
+          "2 = post-process at the end of all player turns"
+        ]
+      },
+      "PlayerAgeChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a player moves into a new era age type"
+      },
+      "PlayerDarkAgeChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a player enters or exits a dark age state"
+      },
+      "PlayerDefeat": {
+        "Arguments": {
+          "1": "the id of the player that is defeated",
+          "2": "the id of the player that defeated the other player",
+          "3": "the id of the event"
+        },
+        "Fires": "when a player is defeated"
+      },
       "PlayerEraChanged": {
         "Arguments": {
           "1": "the id of the player",
           "2": "the index of the new era"
         },
         "Fires": "when a player moves to a new era"
+      },
+      "PlayerEraTransitionBegins": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the number of turns remaining before era transition (always 10)"
+        },
+        "Fires": "when a player starts their first turn when the era transition has begun"
+      },
+      "PlayerInfoChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "needs further investigation"
+      },
+      "PlayerIntroduced": {
+        "Arguments": {
+          "1": "unknown integer",
+          "2": "unknown"
+        },
+        "Fires": "?"
       },
       "PlayerOperationComplete": {
         "Arguments": {
@@ -518,6 +1099,57 @@
         "Arguments": null,
         "Fires": "when a popup is activated"
       },
+      "PowerGeneratedFromResource": {
+        "Arguments": {
+          "1": "the index of the resource",
+          "2": "the id of the player that owns the city"
+        },
+        "Fires": "when a city consumes a strategic power resource to generate electricity"
+      },
+      "PreTurnBegin": {
+        "Arguments": {
+          "1": "the turn number it is going to be"
+        },
+        "Fires": "right before the start of a new (global) turn"
+      },
+      "QuestChanged": {
+        "Arguments": {
+          "1": "the id of the city state player",
+          "2": "the id of the major civ player"
+        },
+        "Fires": "when a new quest is chosen by a city state for a major civ"
+      },
+      "RandomEventOccurred": {
+        "Arguments": {
+          "1": "the type of disaster",
+          "2": "the severity of the disaster",
+          "3": "the x coordinate of the disaster",
+          "4": "the y coordinate of the disaster",
+          "5": "the mitigation level for the disaster",
+          "6": "the id of the random event",
+          "7": "the playback id for the event"
+        },
+        "Fires": "at the end of the sequence when a natural disaster has finished"
+      },
+      "RandomEventStarted": {
+        "Arguments": {
+          "1": "the type of disaster",
+          "2": "the severity of the disaster",
+          "3": "the x coordinate of the disaster",
+          "4": "the y coordinate of the disaster",
+          "5": "the mitigation level for the disaster",
+          "6": "the id of the random event",
+          "7": "the playback id for the event"
+        },
+        "Fires": "when a natural disaster strikes"
+      },
+      "ReligionFounded": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the religion"
+        },
+        "Fires": "when a player founds a religion"
+      },
       "RemotePlayerTurnBegin": {
         "Arguments": {
           "1": "id of the player"
@@ -537,6 +1169,20 @@
         },
         "Fires": "when a player selects a new tech for research"
       },
+      "ResearchCompleted": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the tech",
+          "3": "boolean that represents if the tech research was canceled (always false in testing)"
+        },
+        "Fires": "when a tech has been fully researched"
+      },
+      "ResearchQueueChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a new tech queue path is selected by a player"
+      },
       "ResourceAddedToMap": {
         "Arguments": {
           "1": "the x coordinate of the plot",
@@ -544,6 +1190,21 @@
           "3": "the resource type (index)"
         },
         "Fires": "when a resource is added to the map"
+      },
+      "ResourceChanged": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "the resource type (index)"
+        },
+        "Fires": "when any map resource is changed (needs more research)"
+      },
+      "ResourceRemovedFromMap": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot"
+        },
+        "Fires": "when a resource is removed from the map"
       },
       "ResourceVisibilityChanged": {
         "Arguments": {
@@ -575,6 +1236,65 @@
         },
         "Fires": "when a road/railroad is removed from a plot"
       },
+      "SaveComplete": {
+        "Arguments": {
+          "1": "the result code (always 0)",
+          "2": "the save type (always 1)",
+          "3": "the bitwise flags",
+          "4": "the file type"
+        },
+        "Fires": "when a new save has been successfully created"
+      },
+      "ShowLeaderScreen": {
+        "Arguments": {
+          "1": "the name of the leader",
+          "2": "an unknown boolean (needs further testing)",
+          "3": "an unknown boolean (needs further testing)"
+        },
+        "Fires": "when a leader screen is diplayed to the local user"
+      },
+      "StatusMessage": {
+        "Arguments": {
+          "1": "the string message",
+          "2": "the length the message should remain visible",
+          "3": "the type of message",
+          "4": "the sub type of message"
+        },
+        "Fires": "when a message is sent in the notification banner"
+      },
+      "TechBoostTriggered": {
+        "Arguments": {
+          "1": "the id of the player that received the eureka",
+          "2": "the index of the tech that was boosted",
+          "3": "unknown (always 0 in testing)",
+          "4": "unknown (0 in every instance but 1 in testing)"
+        },
+        "Fires": "when a player receives a eureka (tech boost)"
+      },
+      "TradeRouteActivityChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the trader unit on the route",
+          "2": "the id of the origin city where the trade route starts",
+          "3": "the id of the player that owns the origin city",
+          "4": "the id of the destination city",
+          "5": "the id of the player that owns the destination city"
+        },
+        "Fires": "when a change occurs in the active status of a trade route network"
+      },
+      "TradeRouteAddedToMap": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the x coordinate of the trader",
+          "3": "the y coordinate of the trader"
+        },
+        "Fires": "when a player chooses/starts a trade route"
+      },
+      "TradeRouteCapacityChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when the number of trade routes a player has increases or decreases"
+      },
       "TreasuryChanged": {
         "Arguments": {
           "1": "the id of the player",
@@ -595,6 +1315,13 @@
         },
         "Fires": "when a turn is ended (after all players finished)"
       },
+      "TurnTimerUpdated": {
+        "Arguments": {
+          "1": "the elapsed time for the turn",
+          "2": "the maximum allowed time for the turn"
+        },
+        "Fires": "when the timer is updated for the current turn"
+      },
       "UIIdle": {
         "Arguments": null,
         "Fires": "when the UI is idle and awaiting input"
@@ -606,6 +1333,14 @@
           "3": "the index/type of the ability that was added"
         },
         "Fires": "when a unit acquires a new ability"
+      },
+      "UnitAbilityLost": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the index/type of the ability that was lost"
+        },
+        "Fires": "when a unit loses an ability"
       },
       "UnitActivate": {
         "Arguments": {
@@ -635,6 +1370,15 @@
         },
         "Fires": "when a unit is added to the map"
       },
+      "UnitCaptured": {
+        "Arguments": {
+          "1": "the id of the original owner of the unit",
+          "2": "the id of the unit",
+          "3": "the id of the original owner of the unit (duplicate argument...)",
+          "4": "the id of the player that captured the unit"
+        },
+        "Fires": "when a unit is captured by an enemy unit"
+      },
       "UnitChargesChanged": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -644,6 +1388,16 @@
         },
         "Fires": "when the number of charges a unit possesses is changed"
       },
+      "UnitCommandStarted": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the id of the command",
+          "4": "the argument for the command",
+          "5": "the sub type for the command"
+        },
+        "Fires": "when a unit executes a command"
+      },
       "UnitDamageChanged": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -652,7 +1406,86 @@
           "4": "the previous amount of damage for the unit",
           "5": "the maximum hp for the unit"
         },
-        "Fires": "when a unit incurs damage"
+        "Fires": "when a unit incurs damage or heals"
+      },
+      "UnitEmbarkedStateChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "boolean representing the unit's current/new embarked state"
+        },
+        "Fires": "when a unit embarks or disembarks"
+      },
+      "UnitEnterFormation": {
+        "Arguments": {
+          "1": "the id of the player that owns the first unit",
+          "2": "the id of the first unit",
+          "3": "the id of the player that owns the second unit",
+          "4": "the id of the second unit"
+        },
+        "Fires": "when a player selects to create an escort mission"
+      },
+      "UnitExitFormation": {
+        "Arguments": {
+          "1": "the id of the player that owns the first unit",
+          "2": "the id of the first unit",
+          "3": "the id of the player that owns the second unit",
+          "4": "the id of the second unit"
+        },
+        "Fires": "when a military unit stops escorting a civilian/support unit",
+        "Notes": [
+          "fires for each of the 2 units.",
+          "the second event loses context of the first unit",
+          "in the second event, values are -1 for arguments 3/4"
+        ]
+      },
+      "UnitFormArmy": {
+        "Arguments": {
+          "1": "the id of the player that owns the units",
+          "2": "the id of the new army unit"
+        },
+        "Fires": "when a player creates an army from 2 units"
+      },
+      "UnitFormCorps": {
+        "Arguments": {
+          "1": "the id of the player that owns the units",
+          "2": "the id of the new corps unit"
+        },
+        "Fires": "when a player creates a corps from 2 units"
+      },
+      "UnitFortificationChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit"
+        },
+        "Fires": "when a unit's fortification state changes"
+      },
+      "UnitGreatPersonActivated": {
+        "Arguments": {
+          "1": "the id of the player that owns the great person",
+          "2": "the id of the unit",
+          "3": "the type of great person",
+          "4": "the index of the great person"
+        },
+        "Fires": "when a great person uses their special ability"
+      },
+      "UnitGreatPersonCreated": {
+        "Arguments": {
+          "1": "the id of the player that created the great person",
+          "2": "the id of the unit",
+          "3": "the type of great person",
+          "4": "the index of the great person"
+        },
+        "Fires": "when a great person is spawned on the map"
+      },
+      "UnitKilledInCombat": {
+        "Arguments": {
+          "1": "the id of the player that owns the defeated unit",
+          "2": "the id of the defeated unit",
+          "3": "the id of the player that owns the victorious unit",
+          "4": "the id of the victorious unit"
+        },
+        "Fires": "when a unit is loses all of its health in combat"
       },
       "UnitMoveComplete": {
         "Arguments": {
@@ -742,6 +1575,22 @@
         },
         "Fires": "when a unit starts to execute an operation"
       },
+      "UnitPromoted": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the index of the promotion"
+        },
+        "Fires": "when a unit promotion is selected"
+      },
+      "UnitPromotionAvailable": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the index of the promotion (needs further testing)"
+        },
+        "Fires": "when a promotion becomes available for a unit"
+      },
       "UnitRemovedFromMap": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -782,6 +1631,14 @@
         },
         "Fires": "when a unit is teleported"
       },
+      "UnitUpgraded": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the type of unit it was upgraded to"
+        },
+        "Fires": "when a unit is upgraded to a more advanced era unit"
+      },
       "UnitVisibilityChanged": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -789,6 +1646,54 @@
           "3": "the new visibility level"
         },
         "Fires": "when a unit's visibility level changes"
+      },
+      "VolcanoRevealed": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "unknown, needs more research"
+        },
+        "Fires": "when a volcano is first found by a player",
+        "Notes": [
+          "core files imply the 3rd argument is the player, but values are only 0, 2, or 3",
+          "AI suggests the 3rd argument is the feature type"
+        ]
+      },
+      "WMDFalloutChanged": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "needs more testing"
+        },
+        "Fires": "when the status of WMD fallout on a plot is updated",
+        "Notes": [
+          "AI says the 3rd argument is the type of fallout that was responsible.",
+          "core files appear to imply the 3rd argument is a boolean representing hasFallout"
+        ]
+      },
+      "WonderCompleted": {
+        "Arguments": {
+          "1": "the x coordinate of the wonder",
+          "2": "the y coordinate of the wonder",
+          "3": "the index of the building",
+          "4": "the id of the player that owns the city/wonder",
+          "5": "the id of the city",
+          "6": "the percentage complete (always 100)",
+          "7": "integer boolean representing if the building is pillaged"
+        },
+        "Fires": "when a world wonder has been fully constructed"
+      },
+      "WorldCongressEmergencyReady": {
+        "Arguments": {
+          "1": "the id of the player that called for the emergency (needs further testing)"
+        },
+        "Fires": "when an emergency is called at the World Congress"
+      },
+      "WorldCongressStage1": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when the World Congress enters the initial phase of a new session"
       },
       "WorldTextMessage": {
         "Arguments": {
@@ -804,6 +1709,40 @@
       }
     },
     "GameEvents": {
+      "BuildingConstructed": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the type of building",
+          "4": "the index of the plot",
+          "5": "boolean to represent if it's the original construction of the building"
+        },
+        "Fires": "when a building is finished being built"
+      },
+      "BuildingPillageStateChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the index of the building type",
+          "4": "boolean representing if the building is now pillaged"
+        },
+        "Fires": "when the pillage status of a building is changed"
+      },
+      "CanUseResolutions": {
+        "Arguments": {
+          "1": "a table storing data on the chosen resolutions"
+        },
+        "Fires": "at the start of the World Congress"
+      },
+      "CityBuilt": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the x coordinate of the city",
+          "4": "the y coordinate of the city"
+        },
+        "Fires": "when a city is first built"
+      },
       "CityConquered": {
         "Arguments": {
           "1": "new owner player id",
@@ -822,12 +1761,81 @@
         },
         "Fires": "when the population of a city changes (includes on creation)"
       },
+      "OnCivicCulturevated": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the civic"
+        },
+        "Fires": "when a civic is earned"
+      },
+      "OnCombatOccurred": {
+        "Arguments": {
+          "1": "the id of the player that owns the attacking unit",
+          "2": "the id of the attacking unit",
+          "3": "the id of the player that owns the defending unit",
+          "4": "the id of the defending unit"
+        },
+        "Fires": "when combat is executed between 2 enemy units"
+      },
+      "OnDistrictConstructed": {
+        "Arguments": {
+          "1": "the id of the player that owns the district",
+          "2": "the index for the type of district",
+          "3": "the x coordinate for the district",
+          "4": "the y coordinate for the district",
+          "5": "unknown boolean (could be for first construction) (all testing values are true)"
+        },
+        "Fires": "when a district is finished being built"
+      },
       "OnFaithEarned": {
         "Arguments": {
           "1": "the id of the player",
           "2": "the amount of faith that was earned"
         },
         "Fires": "when a player earns faith"
+      },
+      "OnGameTurnStarted": {
+        "Arguments": {
+          "1": "the turn number"
+        },
+        "Fires": "at the start of a new turn"
+      },
+      "OnGreatPersonActivated": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the index of the great person",
+          "4": "the type of great person"
+        },
+        "Fires": "when a great person uses their special ability"
+      },
+      "OnImprovementPillaged": {
+        "Arguments": {
+          "1": "the index of the plot",
+          "2": "the type of improvement that was pillaged"
+        },
+        "Fires": "when an improvement is pillaged"
+      },
+      "OnPillage": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the type of improvement (-1 if pillaging district/building)",
+          "4": "the index of the type of building (-1 if pillaging an improvement/district)",
+          "5": "the index of the type of district (-1 if pillaging an improvement/building)",
+          "6": "the index of the plot"
+        },
+        "Fires": "when a unit pillages an improvement, district, or building"
+      },
+      "OnPlayerGaveInfluenceToken": {
+        "Arguments": {
+          "1": "the id of the major civ player",
+          "2": "the id of the city state player",
+          "3": "the number of envoys allocated",
+          "4": "unknown, needs further testing (always -1)",
+          "5": "unknown, needs further testing (always false)"
+        },
+        "Fires": "when a player allocates an envoy to a city state"
       },
       "OnUnitMoved": {
         "Arguments": {
@@ -852,6 +1860,34 @@
         },
         "Fires": "directly after finishing the previous player's turn"
       },
+      "PolicyChanged": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the policy",
+          "3": "boolean representing if the policy was enacted",
+          "4": "unknown boolean (needs further research)"
+        },
+        "Fires": "when a player adds or removes a policy"
+      },
+      "PostUnitPromotionEarned": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the index of the promotion granted"
+        },
+        "Fires": "when a unit is granted a promotion"
+      },
+      "TradeRoutePlundered": {
+        "Arguments": {
+          "1": "the id of the player that owns the plundering unit",
+          "2": "the id of the unit that plundered the route",
+          "3": "the id of the player that owns the trade unit",
+          "4": "the id of the trade unit",
+          "5": "the x coordinate of the units at plundering",
+          "6": "the y coordinate of the units at plundering"
+        },
+        "Fires": "when a unit plunders a trading unit of an enemy player"
+      },
       "UnitCreated": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -869,6 +1905,46 @@
           "4": "the id of the city (passed if the unit is created in a city)"
         },
         "Fires": "when a unit is first initialized"
+      },
+      "UnitTriggerGoodyHut": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the type of reward granted (needs further testing)"
+        },
+        "Fires": "when a unit triggers a goody hut reward"
+      },
+      "WC_Validate_BorderControl": {
+        "Arguments": {
+          "1": "the string type for the resolution (always WC_RES_BORDER_CONTROL)",
+          "2": "the id of the player that voted",
+          "3": "table that stores data on the player's vote"
+        },
+        "Fires": "when the Border Control resolution is voted upon by each member of the World Congress"
+      },
+      "WC_Validate_DeforestationFeature": {
+        "Arguments": {
+          "1": "the string type for the resolution (always WC_RES_DEFORESTATION_TREATY)",
+          "2": "the id of the player that voted",
+          "3": "table that stores data on the player's vote"
+        },
+        "Fires": "when the Deforestation Feature resolution is voted upon by each member of the World Congress"
+      },
+      "WC_Validate_Patronage": {
+        "Arguments": {
+          "1": "the string type for the resolution (always WC_RES_PATRONAGE)",
+          "2": "the id of the player that voted",
+          "3": "table that stores data on the player's vote"
+        },
+        "Fires": "when the Patronage resolution is voted upon by each member of the World Congress"
+      },
+      "WC_Validate_TradeTreaty": {
+        "Arguments": {
+          "1": "the string type for the resolution (always WC_RES_TRADE_TREATY)",
+          "2": "the id of the player that voted",
+          "3": "table that stores data on the player's vote"
+        },
+        "Fires": "when the Trade Treaty resolution is voted upon by each member of the World Congress"
       }
     },
     "LuaEvents": {
@@ -880,9 +1956,41 @@
   },
   "EventTesting_UI_Interface": {
     "Events": {
+      "AllianceAvailable": {
+        "Arguments": {
+          "1": "the id of one of the players that formed the alliance",
+          "2": "the id of the other player that formed the alliance",
+          "3": "the type of alliance"
+        },
+        "Fires": "when a new alliance is formed between 2 players"
+      },
+      "BarbarianClanConversionDisabled": {
+        "Arguments": {
+          "1": "the id of the clan",
+          "2": "the x coordinate of the plot",
+          "3": "the y coordinate of the plot"
+        },
+        "Fires": "when a barbarian clan is no longer able to become a city-state"
+      },
+      "BarbarianSpottedCity": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit (barbarian civ)",
+          "2": "the id of the unit (barbarian unit)",
+          "3": "the id of the player that owns the city",
+          "4": "the id of the city"
+        },
+        "Fires": "when a barbarian unit moves to a place where it can see a city"
+      },
       "BeginWonderReveal": {
         "Arguments": null,
         "Fires": "when a wonder is found by a player"
+      },
+      "BeliefAdded": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the belief"
+        },
+        "Fires": "when a player adds a new religious belief"
       },
       "BuildingAddedToMap": {
         "Arguments": {
@@ -908,6 +2016,12 @@
         },
         "Fires": "when the construction or state of a building changes on a plot"
       },
+      "CameraAnimationStopped": {
+        "Arguments": {
+          "1": "the name of the animation"
+        },
+        "Fires": "when a cinematic camera movement has ceased"
+      },
       "Camera_Updated": {
         "Arguments": {
           "1": "x coordinate",
@@ -916,12 +2030,58 @@
         },
         "Fires": "when the camera is moved to a different vantage point"
       },
+      "CapitalCityChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city that is now the capital"
+        },
+        "Fires": "when a civilization chooses a new capital city",
+        "Notes": [
+          "also fired upon settling of first city"
+        ]
+      },
+      "CityAddedToMap": {
+        "Arguments": {
+          "1": "the id of the player that created the city",
+          "2": "the id of the city",
+          "3": "the x coordinate of the plot",
+          "4": "the y coordinate of the plot"
+        },
+        "Fires": "when a city is added to the map"
+      },
+      "CityCommandStarted": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the id of the player that owns the district",
+          "4": "the id of the district",
+          "5": "the command type",
+          "6": "the argument for the command"
+        },
+        "Fires": "when a city executes a command"
+      },
+      "CityDefenseStatusChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the value of the fortification hit points for the city (always 400 in testing)"
+        },
+        "Fires": "when a city's defense is updated (needs further testing)"
+      },
       "CityFocusChanged": {
         "Arguments": {
           "1": "the id of the player that owns the city",
           "2": "the id of the city"
         },
         "Fires": "when the focus for a city is changed (ie feed/starve)"
+      },
+      "CityInitialized": {
+        "Arguments": {
+          "1": "the id of the player that established the city",
+          "2": "the id of the city",
+          "3": "the x coordinate of the plot where the city was established",
+          "4": "the y coordinate of the plot where the city was established"
+        },
+        "Fires": "when a city is created"
       },
       "CityLoyaltyChanged": {
         "Arguments": {
@@ -930,6 +2090,24 @@
         },
         "Fires": "when the loyalty of a city has changed"
       },
+      "CityMadePurchase": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the x coordinate of the city (need to test if this is where the purchase is made)",
+          "4": "the y coordinate of the city (need to test if this is where the purchase is made)",
+          "5": "the type of purchase (district/building/unit)",
+          "6": "the sub type of purchase (the type of district/building/unit)"
+        },
+        "Fires": "when a purchase is made in a city"
+      },
+      "CityNameChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city"
+        },
+        "Fires": "when a city changes its name (also fires on city creation, loyalty change, and conquered)"
+      },
       "CityPopulationChanged": {
         "Arguments": {
           "1": "the id of the player that owns the city",
@@ -937,6 +2115,13 @@
           "3": "the new value for the population"
         },
         "Fires": "when the population of a city changes (including on creation)"
+      },
+      "CityPowerChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city"
+        },
+        "Fires": "when the power supply or consumption changes for a city"
       },
       "CityProductionChanged": {
         "Arguments": {
@@ -972,11 +2157,35 @@
         "Arguments": {
           "1": "the id of the player that owns the city",
           "2": "the id of the city",
-          "3": "the id of the type of object being produced",
+          "3": "the index of the type of object being produced",
           "4": "the type of object being produced (unit/building/project)",
           "5": "unknown argument (always 65535)"
         },
         "Fires": "when a city's production is changes/updated"
+      },
+      "CityProjectCompleted": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city that completed the project",
+          "3": "the index of the project",
+          "4": "the id of the building (always -1 in testing)",
+          "5": "the x coordinate (always -9999 in testing)",
+          "6": "the y coordinate (always -9999 in testing)",
+          "7": "boolean representing if the project was canceled"
+        },
+        "Fires": "when a city finishes producing a project"
+      },
+      "CityProjectCompletedNarrative": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city that completed the project",
+          "3": "the index of the project",
+          "4": "the id of the building (always -1 in testing)",
+          "5": "the x coordinate (always -9999 in testing)",
+          "6": "the y coordinate (always -9999 in testing)",
+          "7": "boolean representing if the project was canceled"
+        },
+        "Fires": "when a city finishes producing a project"
       },
       "CityReligionChanged": {
         "Arguments": {
@@ -993,6 +2202,16 @@
         },
         "Fires": "when the number of followers for any religion change for a city"
       },
+      "CityRemovedFromMap": {
+        "Arguments": {
+          "1": "the id of the player that owned the city",
+          "2": "the id of the city"
+        },
+        "Fires": "when a city is removed from the map",
+        "Notes": [
+          "also fires when a city is overtaken by loyalty or conquest"
+        ]
+      },
       "CitySelectionChanged": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -1004,6 +2223,14 @@
           "7": "boolean to represent if the city can accept a new command"
         },
         "Fires": "when a new city is selected"
+      },
+      "CitySiegeStatusChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "boolean that represents if the city is now under siege"
+        },
+        "Fires": "when a city enters or exits an 'under siege' state"
       },
       "CityTileOwnershipChanged": {
         "Arguments": {
@@ -1038,6 +2265,24 @@
         },
         "Fires": "when a city's visibility level changes"
       },
+      "CityWorkerChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the x coordinate of the plot that was assigned a worker",
+          "4": "the y coordinate of the plot that was assigned a worker"
+        },
+        "Fires": "when the tile-assignment state changes within a city"
+      },
+      "CivicBoostTriggered": {
+        "Arguments": {
+          "1": "the id of the player that received the inspiration",
+          "2": "the index of the civic that was boosted",
+          "3": "unknown",
+          "4": "unknown (0 in every instance but 1 in testing)"
+        },
+        "Fires": "when a player receives an inspiration (civic boost)"
+      },
       "CivicChanged": {
         "Arguments": {
           "1": "the id of the player",
@@ -1045,13 +2290,83 @@
         },
         "Fires": "when a player selects a new civic for cultural research"
       },
+      "CivicCompleted": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the civic",
+          "3": "boolean that represents if the civic research was canceled (always false in testing)"
+        },
+        "Fires": "when a civic has been fully researched"
+      },
+      "CivicQueueChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a new civic queue path is selected by a player"
+      },
       "CivicsUnlocked": {
         "Arguments": null,
         "Fires": "when a civic is unlocked? requires further testing"
       },
+      "CombatVisBegin": {
+        "Arguments": {
+          "1": "table holding information on the combatants"
+        },
+        "Fires": "when the visual presentation of a combat encounter begins"
+      },
+      "CombatVisEnd": {
+        "Arguments": {
+          "1": "table holding information on the combatants"
+        },
+        "Fires": "when the visual presentation of a combat encounter ends"
+      },
+      "CulturalIdentityCityConverted": {
+        "Arguments": {
+          "1": "the id of the new owner (Free City civ)",
+          "2": "the id of the city",
+          "3": "the id of the player that originally owned the city",
+          "4": "unknown integer value (always 0)"
+        },
+        "Fires": "when a city's loyalty drops to 0 and becomes a Free City"
+      },
+      "CulturalIdentityConversionOutcomeChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the index of the outcome (always 2/rebellion)"
+        },
+        "Fires": "when a city's loyalty flips to rebellion"
+      },
+      "CultureYieldChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a player's culture per turn shifts up or down"
+      },
       "CycleUnitSelectionRequest": {
         "Arguments": null,
         "Fires": "when the game engine cycles to a unit with movement points remaining"
+      },
+      "DiplomacyDealEnacted": {
+        "Arguments": {
+          "1": "the id of one of the players who struck a deal",
+          "2": "the id of the other player that struck the deal"
+        },
+        "Fires": "when a deal is struck between 2 civilizations"
+      },
+      "DiplomacyDeclareWar": {
+        "Arguments": {
+          "1": "the id of the player that declared war",
+          "2": "the id of the player that war was declared upon"
+        },
+        "Fires": "when a player declares war on another player"
+      },
+      "DiplomacyMakePeace": {
+        "Arguments": {
+          "1": "the id of one of the players that made peace",
+          "2": "the id of the other player that made peace"
+        },
+        "Fires": "when players sign a peace agreement to end a war"
       },
       "DiplomacyMeet": {
         "Arguments": {
@@ -1066,6 +2381,15 @@
           "2": "the id of the other civ player"
         },
         "Fires": "when 2 major civs meet"
+      },
+      "DiplomacyRelationshipChanged": {
+        "Arguments": {
+          "1": "the id of the first civ player",
+          "2": "the id of the other civ player",
+          "3": "the new relationship type",
+          "4": "unknown boolean (always true in testing)"
+        },
+        "Fires": "when the state of diplomatic relations changes between leaders"
       },
       "DiplomacySessionClosed": {
         "Arguments": {
@@ -1113,6 +2437,48 @@
         },
         "Fires": "when the progress changes for a district being built/pillaged/repaired"
       },
+      "DistrictCombatChanged": {
+        "Arguments": {
+          "1": "the sub type of event",
+          "2": "the id of the player that owns the district",
+          "3": "the id of the district"
+        },
+        "Fires": "when a garrisoned city or Encampment attacks or is attacked by an enemy unit"
+      },
+      "DistrictDamageChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the district",
+          "2": "the id of the district",
+          "3": "the type of damage",
+          "4": "the new amount of damage",
+          "5": "the previous amount of damage"
+        },
+        "Fires": "when a district incurs damage or heals"
+      },
+      "DistrictPillaged": {
+        "Arguments": {
+          "1": "the id of the player that owns the district",
+          "2": "the id of the district",
+          "3": "the id of the city",
+          "4": "the x coordinate of the district",
+          "5": "the y coordinate of the district",
+          "6": "the index of the type of district",
+          "7": "the percent complete for the district",
+          "8": "boolean representing the pillaged state of the district"
+        },
+        "Fires": "when the pillaged flag changes for a district"
+      },
+      "DistrictRemovedFromMap": {
+        "Arguments": {
+          "1": "the id of the player that owns the district",
+          "2": "the id of the district",
+          "3": "the id of the city",
+          "4": "the x coordinate of the district",
+          "5": "the y coordinate of the district",
+          "6": "the index of the type of district"
+        },
+        "Fires": "when a district is removed from the map"
+      },
       "DistrictUnitsChanged": {
         "Arguments": {
           "1": "the id of the player that owns the district",
@@ -1131,6 +2497,28 @@
       "EmergenciesUpdated": {
         "Arguments": null,
         "Fires": "when emergency tracking data is updated? requires further inquiry"
+      },
+      "EmergencyAvailable": {
+        "Arguments": {
+          "1": "the id of the player targeted by the emergency",
+          "2": "the index of the emergency type",
+          "3": "the turn number"
+        },
+        "Fires": "?",
+        "Notes": [
+          "this event only fired 10 times with 2 different sets of arguments"
+        ]
+      },
+      "EmergencyStarted": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the id of the targeted player",
+          "3": "the turn number"
+        },
+        "Fires": "?",
+        "Notes": [
+          "this event only fired 6 times with 2 different sets of arguments"
+        ]
       },
       "EndTurnBlockingChanged": {
         "Arguments": {
@@ -1167,6 +2555,33 @@
         },
         "Fires": "when a player's diplomatic favor balance is changed"
       },
+      "FeatureAddedToMap": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot"
+        },
+        "Fires": "when a feature is added to the map"
+      },
+      "FeatureChanged": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot"
+        },
+        "Fires": "when a feature is on the map is changed"
+      },
+      "FeatureRemovedFromMap": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot"
+        },
+        "Fires": "when a feature is removed from the map"
+      },
+      "FinishedGameplayContentConfigure": {
+        "Arguments": {
+          "1": "a table storing data regarding the results of the refresh"
+        },
+        "Fires": "when the game finishes refreshing content in the lobby"
+      },
       "FloodplainRevealed": {
         "Arguments": {
           "1": "the x coordinate of the plot",
@@ -1186,12 +2601,104 @@
         },
         "Fires": "when the game moves to a new era"
       },
-      "GovernorChanged": {
+      "GeothermalFissureRevealed": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "needs further investigation"
+        },
+        "Fires": "when a player first finds a geothermal fissure plot",
+        "Notes": [
+          "core files imply the 3rd argument is the player, but testing values were only 0 and 2",
+          "AI states the 3rd argument is the feature id"
+        ]
+      },
+      "GoodyHutReward": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit that activated the goody hut",
+          "2": "the id of the unit that activated the goody hut",
+          "3": "the type of reward granted",
+          "4": "the sub type of the reward granted"
+        },
+        "Fires": "when a goody hut reward is granted"
+      },
+      "GovDistrictPolicyUnlocked": {
         "Arguments": {
           "1": "the id of the player",
-          "2": "the id of the governor"
+          "2": "the index of the policy card"
+        },
+        "Fires": "when a player unlocks a Legacy Policy card"
+      },
+      "GovernmentChanged": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index for the type of governmane"
+        },
+        "Fires": "when a player chooses a new form of government"
+      },
+      "GovernmentPolicyChanged": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the policy chosen"
+        },
+        "Fires": "when a player confirms policy changes",
+        "Notes": [
+          "will fire multiple times, once for each policy"
+        ]
+      },
+      "GovernmentPolicyObsoleted": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the policy"
+        },
+        "Fires": "when a policy becomes obsolete for a player"
+      },
+      "GovernorAppointed": {
+        "Arguments": {
+          "1": "the id of the player that owns the governor",
+          "2": "the index of the governor"
+        },
+        "Fires": "when a new governor is selected to be appointed to a city"
+      },
+      "GovernorAssigned": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the id of the player that owns the governor",
+          "4": "the index of the governor"
+        },
+        "Fires": "when a player assigns a governor to a city"
+      },
+      "GovernorChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the governor",
+          "2": "the index of the governor"
         },
         "Fires": "any time a governor is appointed/reassigned/removed"
+      },
+      "GovernorEjected": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city",
+          "3": "the id of the player that owns the governor",
+          "4": "the index of the governor"
+        },
+        "Fires": "when a governor is forcibly removed from a city due to spy, conquest, or loyalty"
+      },
+      "GovernorPointsChanged": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the change in points"
+        },
+        "Fires": "when the number of governor points changes for a player"
+      },
+      "GovernorPromoted": {
+        "Arguments": {
+          "1": "the id of the player that owns the governor",
+          "2": "the index of the governor",
+          "3": "the index of the promotion"
+        },
+        "Fires": "when a player adds a promotion to a governor"
       },
       "GreatPeoplePointsChanged": {
         "Arguments": {
@@ -1199,16 +2706,40 @@
         },
         "Fires": "when the great person points for a player is updated"
       },
+      "GreatWorkCreated": {
+        "Arguments": {
+          "1": "the id of the player that owns the great work",
+          "2": "the id of the unit that created the great work",
+          "3": "the x coordinate of the building that houses the great work",
+          "4": "the y coordinate of the building that houses the great work",
+          "5": "the index of the type of building that houses the great work",
+          "6": "the index of the great work"
+        },
+        "Fires": "when a new great work is created"
+      },
+      "ImprovementActivated": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "the id of the player that owns the unit",
+          "4": "the id of the unit that activated the improvement",
+          "5": "the type of improvement",
+          "6": "the owner of the improvement",
+          "7": "the type of activation",
+          "8": "the value of the activation"
+        },
+        "Fires": "when a unit completes a mechanic for the improvement"
+      },
       "ImprovementAddedToMap": {
         "Arguments": {
           "1": "the x coordinate of the plot",
           "2": "the y coordinate of the plot",
           "3": "the improvement type that was added",
           "4": "the id of the owner of the plot",
-          "5": "the resource (always -1)",
-          "6": "boolean for if the plot is pillaged (always 0)",
-          "7": "boolean for if the plot is worked (always 0)",
-          "8": "unknown (always 0)"
+          "5": "the resource",
+          "6": "integer boolean for if the plot is pillaged",
+          "7": "integer boolean for if the plot is worked",
+          "8": "unknown integer boolean (always 0)"
         },
         "Fires": "when an improvement is added to the map"
       },
@@ -1248,6 +2779,13 @@
         },
         "Fires": "when a player's influence count changes (add/subtract)"
       },
+      "InfluenceGiven": {
+        "Arguments": {
+          "1": "the id of the city state player",
+          "2": "the id of the civ player"
+        },
+        "Fires": "when a player adds influence on a city state"
+      },
       "InputActionFinished": {
         "Arguments": {
           "1": "the id of the action",
@@ -1277,6 +2815,12 @@
         },
         "Fires": "when transitioning between standard camera interaction to a targeted/selection mode"
       },
+      "LeaderAnimationComplete": {
+        "Arguments": {
+          "1": "the name of the animation"
+        },
+        "Fires": "when a leader animation has been shown to the local/human player"
+      },
       "LensChanged": {
         "Arguments": {
           "1": "the name of the previous lens",
@@ -1302,6 +2846,21 @@
         },
         "Fires": "when the counter for levying a city-state updates"
       },
+      "LoadComplete": {
+        "Arguments": {
+          "1": "the result code (always 0)",
+          "2": "the save type (always 1)",
+          "3": "the bitwise flags",
+          "4": "the file type"
+        },
+        "Fires": "when a new save file has been successfully loaded"
+      },
+      "LoadGameViewStateDone": {
+        "Arguments": {
+          "1": "integer boolean for state ready (always 1)"
+        },
+        "Fires": "when a game is ready for a human to click on the Continue Game button"
+      },
       "LocalPlayerTurnBegin": {
         "Arguments": null,
         "Fires": "when the local player's turn begins"
@@ -1313,6 +2872,27 @@
       "MapYieldsChanged": {
         "Arguments": null,
         "Fires": "when a systemic change causes a recalculation or update of tile yields across the map"
+      },
+      "MultiplayerPlayerConnected": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a human player is connected to the server"
+      },
+      "MultiplayerSnapshotProcessed": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "needs further investigation"
+      },
+      "NaturalWonderRevealed": {
+        "Arguments": {
+          "1": "the x coordinate of the wonder",
+          "2": "the y coordinate of the wonder",
+          "3": "the index of the wonder",
+          "4": "boolean representing if this is the first time wonder was found (always true for testing)"
+        },
+        "Fires": "when a player discovers a new natural wonder"
       },
       "NotificationActivated": {
         "Arguments": {
@@ -1336,12 +2916,89 @@
         },
         "Fires": "when a new notification is dismissed"
       },
+      "NotificationRefreshRequested": {
+        "Arguments": {
+          "1": "the id of the player that the notification is for (always -1)",
+          "2": "the id of the notification (always -1)"
+        },
+        "Fires": "when a system flush for notifications is requested"
+      },
+      "ObjectPairing": {
+        "Arguments": {
+          "1": "the type of pairing",
+          "2": "the id of the player that owns the parent",
+          "3": "the index of the type of the parent",
+          "4": "the id of the parent",
+          "5": "the id of the player that owns the child",
+          "6": "the index of the type of the child",
+          "7": "the id of the child"
+        },
+        "Fires": "needs more testing"
+      },
+      "PantheonFounded": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the pantheon"
+        },
+        "Fires": "when a player selects a pantheon"
+      },
+      "PhaseBegin": {
+        "Arguments": {
+          "1": "the index of the phase"
+        },
+        "Fires": "when a new phase is started during gameplay",
+        "Notes": [
+          "0 = pre-process for new turn",
+          "1 = player turn is active",
+          "2 = post-process at the end of all player turns"
+        ]
+      },
+      "PlayerAgeChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a player moves into a new era age type"
+      },
+      "PlayerDarkAgeChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a player enters or exits a dark age state"
+      },
+      "PlayerDefeat": {
+        "Arguments": {
+          "1": "the id of the player that is defeated",
+          "2": "the id of the player that defeated the other player",
+          "3": "the id of the event"
+        },
+        "Fires": "when a player is defeated"
+      },
       "PlayerEraChanged": {
         "Arguments": {
           "1": "the id of the player",
           "2": "the index of the new era"
         },
         "Fires": "when a player moves to a new era"
+      },
+      "PlayerEraTransitionBegins": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the number of turns remaining before era transition (always 10)"
+        },
+        "Fires": "when a player starts their first turn when the era transition has begun"
+      },
+      "PlayerInfoChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "needs further investigation"
+      },
+      "PlayerIntroduced": {
+        "Arguments": {
+          "1": "unknown integer",
+          "2": "unknown"
+        },
+        "Fires": "?"
       },
       "PlayerOperationComplete": {
         "Arguments": {
@@ -1397,6 +3054,57 @@
         "Arguments": null,
         "Fires": "when a popup is activated"
       },
+      "PowerGeneratedFromResource": {
+        "Arguments": {
+          "1": "the index of the resource",
+          "2": "the id of the player that owns the city"
+        },
+        "Fires": "when a city consumes a strategic power resource to generate electricity"
+      },
+      "PreTurnBegin": {
+        "Arguments": {
+          "1": "the turn number it is going to be"
+        },
+        "Fires": "right before the start of a new (global) turn"
+      },
+      "QuestChanged": {
+        "Arguments": {
+          "1": "the id of the city state player",
+          "2": "the id of the major civ player"
+        },
+        "Fires": "when a new quest is chosen by a city state for a major civ"
+      },
+      "RandomEventOccurred": {
+        "Arguments": {
+          "1": "the type of disaster",
+          "2": "the severity of the disaster",
+          "3": "the x coordinate of the disaster",
+          "4": "the y coordinate of the disaster",
+          "5": "the mitigation level for the disaster",
+          "6": "the id of the random event",
+          "7": "the playback id for the event"
+        },
+        "Fires": "at the end of the sequence when a natural disaster has finished"
+      },
+      "RandomEventStarted": {
+        "Arguments": {
+          "1": "the type of disaster",
+          "2": "the severity of the disaster",
+          "3": "the x coordinate of the disaster",
+          "4": "the y coordinate of the disaster",
+          "5": "the mitigation level for the disaster",
+          "6": "the id of the random event",
+          "7": "the playback id for the event"
+        },
+        "Fires": "when a natural disaster strikes"
+      },
+      "ReligionFounded": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the religion"
+        },
+        "Fires": "when a player founds a religion"
+      },
       "RemotePlayerTurnBegin": {
         "Arguments": {
           "1": "id of the player"
@@ -1416,6 +3124,20 @@
         },
         "Fires": "when a player selects a new tech for research"
       },
+      "ResearchCompleted": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the tech",
+          "3": "boolean that represents if the tech research was canceled (always false in testing)"
+        },
+        "Fires": "when a tech has been fully researched"
+      },
+      "ResearchQueueChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when a new tech queue path is selected by a player"
+      },
       "ResourceAddedToMap": {
         "Arguments": {
           "1": "the x coordinate of the plot",
@@ -1423,6 +3145,21 @@
           "3": "the resource type (index)"
         },
         "Fires": "when a resource is added to the map"
+      },
+      "ResourceChanged": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "the resource type (index)"
+        },
+        "Fires": "when any map resource is changed (needs more research)"
+      },
+      "ResourceRemovedFromMap": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot"
+        },
+        "Fires": "when a resource is removed from the map"
       },
       "ResourceVisibilityChanged": {
         "Arguments": {
@@ -1454,6 +3191,65 @@
         },
         "Fires": "when a road/railroad is removed from a plot"
       },
+      "SaveComplete": {
+        "Arguments": {
+          "1": "the result code (always 0)",
+          "2": "the save type (always 1)",
+          "3": "the bitwise flags",
+          "4": "the file type"
+        },
+        "Fires": "when a new save has been successfully created"
+      },
+      "ShowLeaderScreen": {
+        "Arguments": {
+          "1": "the name of the leader",
+          "2": "an unknown boolean (needs further testing)",
+          "3": "an unknown boolean (needs further testing)"
+        },
+        "Fires": "when a leader screen is diplayed to the local user"
+      },
+      "StatusMessage": {
+        "Arguments": {
+          "1": "the string message",
+          "2": "the length the message should remain visible",
+          "3": "the type of message",
+          "4": "the sub type of message"
+        },
+        "Fires": "when a message is sent in the notification banner"
+      },
+      "TechBoostTriggered": {
+        "Arguments": {
+          "1": "the id of the player that received the eureka",
+          "2": "the index of the tech that was boosted",
+          "3": "unknown (always 0 in testing)",
+          "4": "unknown (0 in every instance but 1 in testing)"
+        },
+        "Fires": "when a player receives a eureka (tech boost)"
+      },
+      "TradeRouteActivityChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the trader unit on the route",
+          "2": "the id of the origin city where the trade route starts",
+          "3": "the id of the player that owns the origin city",
+          "4": "the id of the destination city",
+          "5": "the id of the player that owns the destination city"
+        },
+        "Fires": "when a change occurs in the active status of a trade route network"
+      },
+      "TradeRouteAddedToMap": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the x coordinate of the trader",
+          "3": "the y coordinate of the trader"
+        },
+        "Fires": "when a player chooses/starts a trade route"
+      },
+      "TradeRouteCapacityChanged": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when the number of trade routes a player has increases or decreases"
+      },
       "TreasuryChanged": {
         "Arguments": {
           "1": "the id of the player",
@@ -1474,6 +3270,13 @@
         },
         "Fires": "when a turn is ended (after all players finished)"
       },
+      "TurnTimerUpdated": {
+        "Arguments": {
+          "1": "the elapsed time for the turn",
+          "2": "the maximum allowed time for the turn"
+        },
+        "Fires": "when the timer is updated for the current turn"
+      },
       "UIIdle": {
         "Arguments": null,
         "Fires": "when the UI is idle and awaiting input"
@@ -1485,6 +3288,14 @@
           "3": "the index/type of the ability that was added"
         },
         "Fires": "when a unit acquires a new ability"
+      },
+      "UnitAbilityLost": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the index/type of the ability that was lost"
+        },
+        "Fires": "when a unit loses an ability"
       },
       "UnitActivate": {
         "Arguments": {
@@ -1514,6 +3325,15 @@
         },
         "Fires": "when a unit is added to the map"
       },
+      "UnitCaptured": {
+        "Arguments": {
+          "1": "the id of the original owner of the unit",
+          "2": "the id of the unit",
+          "3": "the id of the original owner of the unit (duplicate argument...)",
+          "4": "the id of the player that captured the unit"
+        },
+        "Fires": "when a unit is captured by an enemy unit"
+      },
       "UnitChargesChanged": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -1523,6 +3343,16 @@
         },
         "Fires": "when the number of charges a unit possesses is changed"
       },
+      "UnitCommandStarted": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the id of the command",
+          "4": "the argument for the command",
+          "5": "the sub type for the command"
+        },
+        "Fires": "when a unit executes a command"
+      },
       "UnitDamageChanged": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -1531,7 +3361,77 @@
           "4": "the previous amount of damage for the unit",
           "5": "the maximum hp for the unit"
         },
-        "Fires": "when a unit incurs damage"
+        "Fires": "when a unit incurs damage or heals"
+      },
+      "UnitEmbarkedStateChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "boolean representing the unit's current/new embarked state"
+        },
+        "Fires": "when a unit embarks or disembarks"
+      },
+      "UnitEnterFormation": {
+        "Arguments": {
+          "1": "the id of the player that owns the first unit",
+          "2": "the id of the first unit",
+          "3": "the id of the player that owns the second unit",
+          "4": "the id of the second unit"
+        },
+        "Fires": "when a player selects to create an escort mission"
+      },
+      "UnitExitFormation": {
+        "Arguments": {
+          "1": "the id of the player that owns the first unit",
+          "2": "the id of the first unit",
+          "3": "the id of the player that owns the second unit",
+          "4": "the id of the second unit"
+        },
+        "Fires": "when a military unit stops escorting a civilian/support unit",
+        "Notes": [
+          "fires for each of the 2 units.",
+          "the second event loses context of the first unit",
+          "in the second event, values are -1 for arguments 3/4"
+        ]
+      },
+      "UnitFormArmy": {
+        "Arguments": {
+          "1": "the id of the player that owns the units",
+          "2": "the id of the new army unit"
+        },
+        "Fires": "when a player creates an army from 2 units"
+      },
+      "UnitFormCorps": {
+        "Arguments": {
+          "1": "the id of the player that owns the units",
+          "2": "the id of the new corps unit"
+        },
+        "Fires": "when a player creates a corps from 2 units"
+      },
+      "UnitFortificationChanged": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit"
+        },
+        "Fires": "when a unit's fortification state changes"
+      },
+      "UnitGreatPersonActivated": {
+        "Arguments": {
+          "1": "the id of the player that owns the great person",
+          "2": "the id of the unit",
+          "3": "the type of great person",
+          "4": "the index of the great person"
+        },
+        "Fires": "when a great person uses their special ability"
+      },
+      "UnitKilledInCombat": {
+        "Arguments": {
+          "1": "the id of the player that owns the defeated unit",
+          "2": "the id of the defeated unit",
+          "3": "the id of the player that owns the victorious unit",
+          "4": "the id of the victorious unit"
+        },
+        "Fires": "when a unit is loses all of its health in combat"
       },
       "UnitMoveComplete": {
         "Arguments": {
@@ -1621,6 +3521,22 @@
         },
         "Fires": "when a unit starts to execute an operation"
       },
+      "UnitPromoted": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the index of the promotion"
+        },
+        "Fires": "when a unit promotion is selected"
+      },
+      "UnitPromotionAvailable": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the index of the promotion (needs further testing)"
+        },
+        "Fires": "when a promotion becomes available for a unit"
+      },
       "UnitRemovedFromMap": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -1661,6 +3577,14 @@
         },
         "Fires": "when a unit is teleported"
       },
+      "UnitUpgraded": {
+        "Arguments": {
+          "1": "the id of the player that owns the unit",
+          "2": "the id of the unit",
+          "3": "the type of unit it was upgraded to"
+        },
+        "Fires": "when a unit is upgraded to a more advanced era unit"
+      },
       "UnitVisibilityChanged": {
         "Arguments": {
           "1": "the id of the player that owns the unit",
@@ -1668,6 +3592,54 @@
           "3": "the new visibility level"
         },
         "Fires": "when a unit's visibility level changes"
+      },
+      "VolcanoRevealed": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "unknown, needs more research"
+        },
+        "Fires": "when a volcano is first found by a player",
+        "Notes": [
+          "core files imply the 3rd argument is the player, but values are only 0, 2, or 3",
+          "AI suggests the 3rd argument is the feature type"
+        ]
+      },
+      "WMDFalloutChanged": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot",
+          "3": "needs more testing"
+        },
+        "Fires": "when the status of WMD fallout on a plot is updated",
+        "Notes": [
+          "AI says the 3rd argument is the type of fallout that was responsible.",
+          "core files appear to imply the 3rd argument is a boolean representing hasFallout"
+        ]
+      },
+      "WonderCompleted": {
+        "Arguments": {
+          "1": "the x coordinate of the wonder",
+          "2": "the y coordinate of the wonder",
+          "3": "the index of the building",
+          "4": "the id of the player that owns the city/wonder",
+          "5": "the id of the city",
+          "6": "the percentage complete (always 100)",
+          "7": "integer boolean representing if the building is pillaged"
+        },
+        "Fires": "when a world wonder has been fully constructed"
+      },
+      "WorldCongressEmergencyReady": {
+        "Arguments": {
+          "1": "the id of the player that called for the emergency (needs further testing)"
+        },
+        "Fires": "when an emergency is called at the World Congress"
+      },
+      "WorldCongressStage1": {
+        "Arguments": {
+          "1": "the id of the player"
+        },
+        "Fires": "when the World Congress enters the initial phase of a new session"
       },
       "WorldTextMessage": {
         "Arguments": {
@@ -1688,6 +3660,24 @@
           "1": "a table with data to be used for the notification"
         },
         "Fires": "when a notification is brought to the forefront on the player's screen"
+      },
+      "CityBannerManager_OpenTreatWithTribePopup": {
+        "Arguments": {
+          "1": "the index of the plot where the barbarian camp resides"
+        },
+        "Fires": "when a human player clicks on a transaction with a barbarian camp"
+      },
+      "CityBannerManager_RaiseMinorCivPanel": {
+        "Arguments": {
+          "1": "the id of the city state player"
+        },
+        "Fires": "when a human player causes the city state panel to open when clicking on the city's banner"
+      },
+      "CityBannerManager_TalkToLeader": {
+        "Arguments": {
+          "1": "the id of the other player"
+        },
+        "Fires": "when a human player causes the leader screen to open when clicking on a city's banner"
       },
       "CityBannerManager_UpdateRangeStrike": {
         "Arguments": {
@@ -1719,6 +3709,95 @@
         },
         "Fires": "when the city overview panel is opened/refreshed"
       },
+      "Civ6Common_ConfirmWarDialog": {
+        "Arguments": {
+          "1": "the id of the attacking player",
+          "2": "the id of the defending player",
+          "3": "the type of war declared"
+        },
+        "Fires": "when a human player clicks Declare War"
+      },
+      "CivicsTree_CloseCivicsTree": {
+        "Arguments": null,
+        "Fires": "when the civics tree panel is closed"
+      },
+      "DiploBasePopup_HideUI": {
+        "Arguments": {
+          "1": "boolean denoting whether to hide or unhide the primary gameplay UI frames"
+        },
+        "Fires": "when transitioning to or closing the leader screen"
+      },
+      "DiploPopup_DealUpdated": {
+        "Arguments": {
+          "1": "the id of the other player",
+          "2": "the id of the type of response",
+          "3": "the string for the type of response"
+        },
+        "Fires": "when a deal dialogue popup response is presented by the other player to a human player"
+      },
+      "DiploPopup_ShowMakeDeal": {
+        "Arguments": {
+          "1": "the id of the other player offering the deal"
+        },
+        "Fires": "when the Make Deal screen is displayed to a human player"
+      },
+      "DiploScene_CinemaSequence": {
+        "Arguments": {
+          "1": "the id of the other player"
+        },
+        "Fires": "when a leader cinematic is shown to a human player"
+      },
+      "DiploScene_LeaderSelect": {
+        "Arguments": {
+          "1": "the id of the other player"
+        },
+        "Fires": "when the leader screen opens when a human player selects another civ leader"
+      },
+      "DiploScene_RefreshOverviewRows": {
+        "Arguments": {
+          "1": "the id of the other player"
+        },
+        "Fires": "when the information inside each category on the diplomatic screen is refreshed"
+      },
+      "DiploScene_RefreshTabs": {
+        "Arguments": {
+          "1": "the id of the other player"
+        },
+        "Fires": "when the high level category information on the diplomatic screen is refreshed"
+      },
+      "DiploScene_SceneOpened": {
+        "Arguments": {
+          "1": "the id of the other player",
+          "2": "boolean representing 'liteMode'"
+        },
+        "Fires": "when a diplomatic scene is first opened"
+      },
+      "DiplomacyRibbon_OpenDiplomacyActionView": {
+        "Arguments": {
+          "1": "the id of the other player"
+        },
+        "Fires": "when a human player opens a dialogue with a leader of another civilization"
+      },
+      "EraReviewPopup_MakeDedication": {
+        "Arguments": {
+          "1": "the index for the previous era",
+          "2": "the index for the new era"
+        },
+        "Fires": "when the Make Dedication overlay is shown to a human player when changing eras"
+      },
+      "FileListQueryResults": {
+        "Arguments": {
+          "1": "a table containing the query results",
+          "2": "the id of the query"
+        },
+        "Fires": "when a query is ran to gather a file list"
+      },
+      "FileListQueryComplete": {
+        "Arguments": {
+          "1": "the id of the query"
+        },
+        "Fires": "when a file list query has finished"
+      },
       "GameDebug_AddValue": {
         "Arguments": {
           "1": "Container",
@@ -1727,11 +3806,199 @@
         },
         "Fires": "?"
       },
+      "GameDebug_Return": {
+        "Arguments": {
+          "1": "the context",
+          "2": "a table with data for the context"
+        },
+        "Fires": "?"
+      },
+      "GovernorAssignmentChooser_RequestAssignment": {
+        "Arguments": {
+          "1": "the index of the governor",
+          "2": "(not always given)",
+          "3": "(not always given)"
+        },
+        "Fires": "when Appoint or Reassign is clicked for governor placement"
+      },
+      "GovernorDetailsPanel_OpenDetails": {
+        "Arguments": {
+          "1": "the index of the governor",
+          "2": "unknown boolean (always false)",
+          "3": "unknown (always -1)",
+          "4": "unknown (always -1)"
+        },
+        "Fires": "when a human player clicks on a governor's portrait card or clicks view promotions"
+      },
+      "GovernorPanel_Close": {
+        "Arguments": null,
+        "Fires": "when a command is sent to close the governor panel"
+      },
+      "GovernorPanel_Toggle": {
+        "Arguments": {
+          "1": "the id of the player that owns the city",
+          "2": "the id of the city"
+        },
+        "Fires": "when the main governor popup is displayed",
+        "Notes": [
+          "no arguments will be passed unless opened by clicking on an active governor on a city banner"
+        ]
+      },
+      "GreatWorks_CloseGreatWorks": {
+        "Arguments": null,
+        "Fires": "when the great works panel is closed"
+      },
+      "HistoricMoments_Close": {
+        "Arguments": null,
+        "Fires": "when the command to close the historic moments panel is sent"
+      },
+      "InGameTopOptionsMenu_SetLoadGameServerType": {
+        "Arguments": {
+          "1": "the type of server that was loaded"
+        },
+        "Fires": "when a save game is loaded from the pause menu"
+      },
+      "InGameTopOptionsMenu_Show": {
+        "Arguments": null,
+        "Fires": "when the options/pause menu is opened"
+      },
+      "LaunchBar_CloseChoosers": {
+        "Arguments": null,
+        "Fires": "when a command is sent to close the tech and civic chooser popups"
+      },
+      "LaunchBar_CloseCivicsTree": {
+        "Arguments": null,
+        "Fires": "when a command is sent to close the civic tree popup"
+      },
+      "LaunchBar_CloseGreatPeoplePopup": {
+        "Arguments": null,
+        "Fires": "when a command is sent to close the great people popup"
+      },
+      "LaunchBar_CloseGreatWorksOverview": {
+        "Arguments": null,
+        "Fires": "when a command is sent to close the great works overview popup"
+      },
+      "LaunchBar_CloseReligionPanel": {
+        "Arguments": null,
+        "Fires": "when a command is sent to close the religion popup"
+      },
+      "LaunchBar_CloseTechTree": {
+        "Arguments": null,
+        "Fires": "when a command is sent to close the tech tree popup"
+      },
+      "Launchbar_Expansion2_ClimateScreen_Close": {
+        "Arguments": null,
+        "Fires": "when the climate screen is closed via the launch bar"
+      },
       "LaunchBar_Resize": {
         "Arguments": {
           "1": "the width of the launch bar"
         },
         "Fires": "when the width of the launch bar is resized"
+      },
+      "MapPinPopup_RequestMapPin": {
+        "Arguments": {
+          "1": "the x coordinate of the plot",
+          "2": "the y coordinate of the plot"
+        },
+        "Fires": "when a new map pin request is sent"
+      },
+      "NotificationPanel_ChooseProduction": {
+        "Arguments": null,
+        "Fires": "when notification is sent to a human player to choose a new production item"
+      },
+      "NotificationPanel_SecretSocietyDiscovered": {
+        "Arguments": {
+          "1": "a table containing the data for the notification"
+        },
+        "Fires": "when a notification is sent to a human player when they meet a new secret society"
+      },
+      "NotificationPanel_SecretSocietyJoined": {
+        "Arguments": {
+          "1": "a table containing the data for the notification"
+        },
+        "Fires": "when a player chooses to join a secret society"
+      },
+      "NotificationPanel_ShowCivicBoost": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the civic",
+          "3": "the amount of progress towards the civic that existed prior to the boost? (needs validation)",
+          "4": "the source of the boost (not sure what the values mean)"
+        },
+        "Fires": "when a notification is sent when a civic is boosted"
+      },
+      "NotificationPanel_ShowCivicDiscovered": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the civic",
+          "3": "unknown boolean (needs further research)"
+        },
+        "Fires": "when a human player interacts with a 'Civic Discovered' notification item",
+        "Notes": [
+          "game files imply the 3rd argument represents the player clicking on the notification manually"
+        ]
+      },
+      "NotificationPanel_ShowRelicCreated": {
+        "Arguments": {
+          "1": "the id of the player that received the notification",
+          "2": "the id of the unit that created the relic (-1 if not created by a unit)",
+          "3": "the x coordinate of the city that received the relic",
+          "4": "the y coordinate of the city that received the relic",
+          "5": "the index of the type of building that is housing the relic",
+          "6": "the index of the great work (needs further testing, does not seem valid)"
+        },
+        "Fires": "when a notification is sent to a human player when a new relic is discovered/created"
+      },
+      "NotificationPanel_ShowTechBoost": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the tech",
+          "3": "the amount of progress towards the tech that existed prior to the boost? (needs validation)",
+          "4": "the source of the boost (not sure what the values mean)"
+        },
+        "Fires": "when a notification is sent when a tech is boosted"
+      },
+      "NotificationPanel_ShowTechDiscovered": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the index of the tech",
+          "3": "unknown boolean (needs further research)"
+        },
+        "Fires": "when a human player interacts with a 'Tech Discovered' notification item",
+        "Notes": [
+          "game files imply the 3rd argument represents the player clicking on the notification manually"
+        ]
+      },
+      "OnRaisePopupInGame": {
+        "Arguments": {
+          "1": "the string name of the popup to open",
+          "2": "table containing the data for the popup"
+        },
+        "Fires": "when a popup dialogue box is opened"
+      },
+      "OpenCivilopedia": {
+        "Arguments": {
+          "1": "the name of the page that was opened"
+        },
+        "Fires": "when any page of the civilopedia is opened"
+      },
+      "PartialScreenHooks_Realize": {
+        "Arguments": null,
+        "Fires": ""
+      },
+      "PlotInfo_UpdatePlotTooltip": {
+        "Arguments": null,
+        "Fires": "when a player's mouse hovers long enough for a new tooltip to be shown for a plot"
+      },
+      "ProductionManager_SelectedIndexChanged": {
+        "Arguments": {
+          "1": "the index of the selection"
+        },
+        "Fires": "when the selection is changed in the multi queue production panel",
+        "Notes": [
+          "also fires with -1 as the argument value when deselecting"
+        ]
       },
       "ProductionPanel_Close": {
         "Arguments": null,
@@ -1761,9 +4028,45 @@
         "Arguments": null,
         "Fires": "when the multi-queue list mode is selected/opened"
       },
+      "StrageticView_MapPlacement_ProductionOpen": {
+        "Arguments": {
+          "1": "boolean that represents if the production was cancelled"
+        },
+        "Fires": "fires when exiting the district hex placement screen ?"
+      },
+      "StrategicView_MapPlacement_AddDistrictPlacementShadowHexes": {
+        "Arguments": {
+          "1": "a table with information for the available plots"
+        },
+        "Fires": "when a district is chosen to be added to a city"
+      },
+      "TechCivicCompletedPopup_CivicShown": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the name of the civic"
+        },
+        "Fires": "when a civic popup is displayed to a human user"
+      },
+      "TechCivicCompletedPopup_TechShown": {
+        "Arguments": {
+          "1": "the id of the player",
+          "2": "the name of the tech"
+        },
+        "Fires": "when a tech popup is displayed to a human user"
+      },
       "TechTree_CloseTechTree": {
         "Arguments": null,
         "Fires": "when the tech tree panel is closed"
+      },
+      "TradeOriginChooser_SetTradeUnitStatus": {
+        "Arguments": {
+          "1": "text representing whether the unit needs to choose a new origin city"
+        },
+        "Fires": "when relocating a trade unit to another city"
+      },
+      "TradeRouteChooser_CloseIfPopups": {
+        "Arguments": null,
+        "Fires": "when the command is given to close the chooser if there is another disruptive popup"
       },
       "TradeRouteChooser_SetTradeUnitStatus": {
         "Arguments": {
@@ -1789,6 +4092,12 @@
         "Arguments": null,
         "Fires": "when the unit promotion selection panel is closed"
       },
+      "WorldCongressPopup_ShowWorldCongressBetweenTurns": {
+        "Arguments": {
+          "1": "the index of the stage (always 0)"
+        },
+        "Fires": "between turns when the world congress is enacted"
+      },
       "WorldInput_DragMapBegin": {
         "Arguments": null,
         "Fires": "when a player begins dragging the world map by the mouse cursor"
@@ -1796,6 +4105,24 @@
       "WorldInput_DragMapEnd": {
         "Arguments": null,
         "Fires": "when a player stops dragging the world map by the mouse cursor"
+      },
+      "WorldInput_MakeTradeRouteDestination": {
+        "Arguments": {
+          "1": "the id of the plot where the city center is located"
+        },
+        "Fires": "when a trade route destination is selected (not confirmed)"
+      },
+      "WorldTracker_ChatContainerSizeChanged": {
+        "Arguments": {
+          "1": "the new size of the chat container"
+        },
+        "Fires": "when the UI chat container needs to change size"
+      },
+      "WorldTracker_SetEmergencies": {
+        "Arguments": {
+          "1": "the number of new emergencies to start"
+        },
+        "Fires": "during the world congress emergency change between turns"
       },
       "WorldTracker_ToggleCivicPanel": {
         "Arguments": {
