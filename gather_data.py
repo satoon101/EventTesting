@@ -53,7 +53,6 @@ def refresh_all_data():
 
 def test_data(refresh_data=False):
     exclude_list = [
-        "CityAddedToMap",
     ]
     if refresh_data:
         expose_data = defaultdict(list)
@@ -63,20 +62,23 @@ def test_data(refresh_data=False):
                     if k3 in exclude_list:
                         continue
                     count = sum(v3.values())
-                    expose_data[len(v3)].append(
-                        f"{k1} -> {k2} -> {k3} ({count})"
+                    expose_data[count].append(
+                        f"{k1} -> {k2} -> {k3} ({len(v3)})"
                     )
         n = 0
         for k, v in sorted(expose_data.items(), reverse=True):
             for i in v:
+                # if "LuaEvents" not in i:
+                # if "LuaEvents" in i:
+                #     continue
                 if n < 20:
                     print(f"{k}: {i}")
                 n += 1
     else:
         for i, (k, v) in enumerate(
-            data["EventTesting"]["Events"]["DiplomacyMeetMajors"].items()
+            data["EventTesting_UI_Interface"]["LuaEvents"]["PartialScreenHooks_Realize"].items()
         ):
-            # if ", 7: 0" in k:
+            # if ", 4: -1, 5: false" in k:
             #     continue
             if i < 20:
                 print(k)
@@ -84,8 +86,8 @@ def test_data(refresh_data=False):
 
 
 if __name__ == "__main__":
-    # refresh = False
-    refresh = True
+    refresh = False
+    # refresh = True
     start = time()
     gather_data(refresh)
     end = time()
@@ -93,24 +95,12 @@ if __name__ == "__main__":
     test_data(refresh)
 
 """
-2323: EventTesting -> GameEvents -> BuildingConstructed (2605)
-1371: EventTesting -> GameEvents -> OnDistrictConstructed (1552)
-1084: EventTesting_UI_Interface -> LuaEvents -> StrategicView_MapPlacement_AddDistrictPlacementShadowHexes (1099)
-1041: EventTesting_UI_Interface -> LuaEvents -> OnRaisePopupInGame (1054)
-1007: EventTesting -> Events -> UnitCommandStarted (1441)
-1001: EventTesting_UI_Interface -> Events -> UnitCommandStarted (1425)
-975: EventTesting -> Events -> ResearchCompleted (2345)
-975: EventTesting_UI_Interface -> Events -> ResearchCompleted (2330)
-959: EventTesting -> Events -> RandomEventOccurred (1020)
-954: EventTesting_UI_Interface -> Events -> RandomEventOccurred (1016)
-785: EventTesting -> Events -> FeatureRemovedFromMap (1365)
-783: EventTesting -> Events -> UnitEmbarkedStateChanged (1548)
-782: EventTesting_UI_Interface -> Events -> FeatureRemovedFromMap (1362)
-779: EventTesting_UI_Interface -> Events -> UnitEmbarkedStateChanged (1545)
-769: EventTesting -> Events -> UnitAbilityLost (1020)
-766: EventTesting_UI_Interface -> Events -> UnitAbilityLost (1013)
-757: EventTesting -> Events -> NaturalWonderRevealed (917)
-757: EventTesting_UI_Interface -> Events -> NaturalWonderRevealed (917)
-693: EventTesting -> GameEvents -> OnCivicCulturevated (1930)
-660: EventTesting -> Events -> CivicCompleted (1846)
+1707: EventTesting_UI_Interface -> LuaEvents -> PartialScreenHooks_Realize (1)
+1681: EventTesting_UI_Interface -> LuaEvents -> InGame_OpenInGameOptionsMenu (1)
+1431: EventTesting_UI_Interface -> LuaEvents -> InGameTopOptionsMenu_Close (1)
+1071: EventTesting_UI_Interface -> LuaEvents -> StrategicView_MapPlacement_ClearDistrictPlacementShadowHexes (1)
+976: EventTesting_UI_Interface -> LuaEvents -> LaunchBar_CloseGovernmentPanel (1)
 """
+
+# TODO: look for instances of IsEventEnabled to find more potential events
+# TODO: look into downloaded mods to find more potential events
