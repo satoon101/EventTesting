@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Mod id="6871a821-7805-4c09-8624-efbf5469f296" version="1">
+
     <Properties>
         <Name>Event Testing.</Name>
         <Description>Designed to test events for if they're firing and what arguments are given.</Description>
@@ -9,15 +10,18 @@
     </Properties>
 
     <InGameActions>
+
         <AddUserInterfaces id="EventTestingUI">
             <Properties>
                 <Context>InGame</Context>
             </Properties>
             <File>scripts/UI/EventTesting_UI_Interface.xml</File>
         </AddUserInterfaces>
+
         <AddGameplayScripts id="EventTestingScript">
             <File>scripts/Gameplay/EventTesting.lua</File>
         </AddGameplayScripts>
+
     </InGameActions>
 
     <Files>
@@ -25,4 +29,5 @@
         <File>scripts/UI/EventTesting_UI_Interface.lua</File>
         <File>scripts/UI/EventTesting_UI_Interface.xml</File>
     </Files>
+
 </Mod>
